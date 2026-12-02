@@ -13,6 +13,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ferramentas (crate-rat / tidal-rat) — escopo desta seção */
+    .tools { margin-top: 1.4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .tool {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 20px; transition: border-color .18s, transform .18s;
+    }
+    .tool:hover { border-color: var(--brand); transform: translateY(-2px); }
+    .tool-rat {
+      margin: 0 0 14px; font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px; line-height: 1.15; color: var(--brand); white-space: pre;
+      text-shadow: 0 0 16px rgba(149, 255, 119, .35);
+      animation: toolBob 6s ease-in-out infinite;
+    }
+    @keyframes toolBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    .tool h3 { font-family: "Sora", sans-serif; font-size: 17px; margin: 0 0 2px; color: var(--ink); }
+    .tool-tag { font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+    .tool p { color: var(--ink-soft); font-size: 13.5px; margin: 10px 0 14px; }
+    .tool-go { font-size: 13px; font-weight: 600; color: var(--brand); }
+    .tool code { font-family: "JetBrains Mono", monospace; font-size: 12px; background: #101010; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+    @media (prefers-reduced-motion: reduce) { .tool-rat { animation: none; } }
+  </style>
 </head>
 <body>
   <div class="bg-orb orb-a" aria-hidden="true"></div>
@@ -29,6 +52,7 @@
       </a>
       <nav class="nav" id="main-nav" aria-label="Navegação principal">
         <a href="#servicos">Serviços</a>
+        <a href="/mentorias">Mentorias</a>
         <a href="#processo">Processo</a>
         <a href="#sobre">Sobre</a>
         <a href="#contato">Contato</a>
@@ -118,6 +142,38 @@
             <h3>Suporte Pós-Entrega</h3>
             <p>30 dias de suporte, treinamento básico e refinamentos para mobile.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ferramentas">
+      <div class="container">
+        <p class="eyebrow">Open source, feito aqui</p>
+        <h2>Ferramentas que a gente usa e mantém</h2>
+        <p class="section-sub" style="max-width:62ch;color:var(--ink-soft)">
+          Projetos de verdade, em produção no estúdio — não demo de portfólio.
+        </p>
+        <div class="tools">
+          <a class="tool reveal" href="/crate-rat">
+            <pre class="tool-rat" aria-hidden="true">   ▄▄▄▄▄▄
+  █ ●  ● █▄▄▄▄▄▄▄▄▄
+  █▄  ▬  ▄█        ▀▄▄
+   ▀█▄▄█▀             ▀▄▄▄</pre>
+            <h3>crate-rat</h3>
+            <span class="tool-tag">rust · tui</span>
+            <p>App de terminal pra quem mantém o mesmo crate espelhado em vários discos: playlists por pasta, sync por disco, import de Spotify/SoundCloud/Tidal.</p>
+            <span class="tool-go">abrir →</span>
+          </a>
+          <a class="tool reveal" href="/tidal">
+            <pre class="tool-rat" aria-hidden="true">   ▄▄▄▄▄▄
+  █ ●  ● █▄▄▄▄▄▄▄▄▄
+  █▄  ▬  ▄█        ▀▄▄
+   ▀█▄▄█▀             ▀▄▄▄</pre>
+            <h3>tidal-rat</h3>
+            <span class="tool-tag">python · cli + web</span>
+            <p>O <code>tidal-dl-ng</code> numa cópia nossa (o upstream saiu do ar em 2026), com instalador de um comando e uma interface fechada pra baixar no servidor.</p>
+            <span class="tool-go">abrir →</span>
+          </a>
         </div>
       </div>
     </section>
