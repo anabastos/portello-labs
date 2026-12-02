@@ -1,261 +1,519 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portello Labs - Portello Consultoria em Tecnologia da Informação. Soluções de TI para PMEs, startups e profissionais autônomos." />
+  <title>Portello Labs — software sob medida, automação e IA</title>
+  <meta name="description" content="Consultoria e desenvolvimento de software: bots de WhatsApp, sites, assistentes de IA, sistemas sob medida, integrações de pagamento e automações. Freelas e projetos de médio prazo." />
   <meta name="facebook-domain-verification" content="jnb2jogqrohtyhndc1g7yx48vg9q7b" />
-  <title>Portello Labs | Consultoria em TI</title>
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://portellolabs.co/" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon/favicon-512.png" />
   <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Portello Labs — software sob medida, automação e IA" />
+  <meta property="og:description" content="Consultoria e desenvolvimento de software para pequenos projetos e freelas de alto impacto." />
+  <meta property="og:url" content="https://portellolabs.co/" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
   <style>
-    /* ferramentas (crate-rat / tidal-rat) — escopo desta seção */
-    .tools { margin-top: 1.4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-    .tool {
-      display: block; text-decoration: none; color: inherit;
-      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-      padding: 20px; transition: border-color .18s, transform .18s;
+    :root {
+      --bg: #08090a;
+      --card: #101316;
+      --line: #1e2226;
+      --line-2: #171a1d;
+      --ink: #f0f2f1;
+      --ink-soft: #9aa1a0;
+      --ink-dim: #646c6b;
+      --brand: #95ff77;
+      --indigo: #1b02a4;
+      --max: 1120px;
+      --display: "Sora", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
     }
-    .tool:hover { border-color: var(--brand); transform: translateY(-2px); }
-    .tool-rat {
-      margin: 0 0 14px; font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 11px; line-height: 1.15; color: var(--brand); white-space: pre;
-      text-shadow: 0 0 16px rgba(149, 255, 119, .35);
-      animation: toolBob 6s ease-in-out infinite;
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Inter", system-ui, sans-serif; font-size: 16px; line-height: 1.65;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
-    @keyframes toolBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-    .tool h3 { font-family: "Sora", sans-serif; font-size: 17px; margin: 0 0 2px; color: var(--ink); }
-    .tool-tag { font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
-    .tool p { color: var(--ink-soft); font-size: 13.5px; margin: 10px 0 14px; }
-    .tool-go { font-size: 13px; font-weight: 600; color: var(--brand); }
-    .tool code { font-family: "JetBrains Mono", monospace; font-size: 12px; background: #101010; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
-    @media (prefers-reduced-motion: reduce) { .tool-rat { animation: none; } }
+
+    ::selection { background: var(--brand); color: #07120a; }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .skip {
+      position: absolute; left: -999px; top: 0; background: var(--brand); color: #07120a;
+      padding: 10px 16px; border-radius: 0 0 10px 0; z-index: 100; font-weight: 600;
+    }
+    .skip:focus { left: 0; }
+
+    /* ---------------------------------------------------------------- nav */
+    .top { position: fixed; inset: 0 0 auto; z-index: 50; border-bottom: 1px solid transparent; transition: background .25s, border-color .25s, backdrop-filter .25s; }
+    .top.scrolled { background: rgba(8, 9, 10, .78); backdrop-filter: blur(14px); border-bottom-color: var(--line); }
+
+    .nav { max-width: var(--max); margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; gap: 20px; }
+    .mark { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .mark img { width: 26px; height: 26px; }
+    .mark span { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
+    .mark span i { color: var(--brand); font-style: normal; }
+
+    .links { display: flex; gap: 26px; margin-left: auto; font-size: 14px; }
+    .links a { color: var(--ink-soft); text-decoration: none; position: relative; padding: 4px 0; transition: color .18s; }
+    .links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: var(--brand); transition: right .22s ease; }
+    .links a:hover, .links a.active { color: var(--ink); }
+    .links a:hover::after, .links a.active::after { right: 0; }
+
+    .nav-cta { font-size: 13.5px; font-weight: 600; text-decoration: none; color: #07120a; background: var(--brand); border-radius: 999px; padding: 9px 16px; transition: transform .16s, box-shadow .2s; white-space: nowrap; }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 26px -10px rgba(149, 255, 119, .8); }
+
+    .burger { display: none; margin-left: auto; background: none; border: 0; color: var(--ink); font: inherit; font-size: 13px; padding: 8px 0; }
+    .menu { display: none; }
+
+    /* --------------------------------------------------------------- hero */
+    .hero { position: relative; padding: 124px 0 66px; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -20% -10% auto; height: 720px; pointer-events: none;
+      background:
+        radial-gradient(58% 60% at 18% 8%, rgba(27, 2, 164, .55), transparent 62%),
+        radial-gradient(40% 44% at 82% 0%, rgba(149, 255, 119, .12), transparent 60%);
+      filter: blur(6px);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+      background-image: linear-gradient(var(--line-2) 1px, transparent 1px), linear-gradient(90deg, var(--line-2) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(70% 60% at 40% 20%, #000 20%, transparent 78%);
+      -webkit-mask-image: radial-gradient(70% 60% at 40% 20%, #000 20%, transparent 78%);
+    }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+
+    .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--brand); margin: 0 0 18px; display: flex; align-items: center; gap: 10px; }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--brand); display: inline-block; }
+
+    h1 { font-family: var(--display); font-weight: 800; letter-spacing: -.035em; font-size: clamp(36px, 5.4vw, 58px); line-height: 1.04; margin: 0 0 22px; max-width: 17ch; }
+    h1 em { font-style: normal; color: var(--brand); }
+
+    .hero-copy { font-size: 17px; color: var(--ink-soft); max-width: 46ch; margin: 0 0 30px; }
+    .hero-copy b { color: var(--ink); font-weight: 600; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-size: 14.5px; font-weight: 600; padding: 13px 20px; border-radius: 12px; border: 1px solid var(--line); color: var(--ink); transition: .18s; }
+    .btn:hover { border-color: var(--brand); color: var(--brand); transform: translateY(-1px); }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: #07120a; }
+    .btn.primary:hover { background: #a9ff90; color: #07120a; box-shadow: 0 12px 34px -16px rgba(149, 255, 119, .9); }
+    .btn .arrow { transition: transform .18s; }
+    .btn:hover .arrow { transform: translateX(3px); }
+
+    .proof { display: flex; flex-wrap: wrap; gap: 26px; margin: 30px 0 0; padding: 0; list-style: none; }
+    .proof li { font-size: 12px; color: var(--ink-dim); font-family: var(--mono); letter-spacing: .02em; }
+    .proof b { display: block; color: var(--ink); font-family: var(--display); font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+
+    .term { background: linear-gradient(180deg, #14171a, #0b0d0f); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 40px 80px -50px #000; font-family: var(--mono); font-size: 12.5px; }
+    .term-bar { display: flex; align-items: center; gap: 7px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: #0d1012; }
+    .term-bar i { width: 9px; height: 9px; border-radius: 50%; background: #262b2e; display: block; }
+    .term-bar i:first-child { background: #333a3d; }
+    .term-bar span { margin-left: 8px; color: var(--ink-dim); font-size: 11px; letter-spacing: .04em; }
+    .term-body { padding: 16px; line-height: 2; }
+    .term-body .p { color: var(--brand); }
+    .term-body .k { color: var(--ink); }
+    .term-body .c { color: var(--ink-dim); }
+    .term-body .ok { color: var(--brand); }
+    .term-body .warn { color: #ffcf5c; }
+    .caret { display: inline-block; width: 7px; height: 13px; background: var(--brand); vertical-align: -2px; animation: blink 1.05s steps(1) infinite; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    /* ----------------------------------------------------------- marquee */
+    .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; overflow: hidden; background: #0a0c0d; }
+    .strip-track { display: flex; gap: 40px; width: max-content; animation: roll 34s linear infinite; }
+    .strip span { font-family: var(--mono); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); white-space: nowrap; }
+    .strip span::after { content: "·"; margin-left: 40px; color: var(--line); }
+    @keyframes roll { to { transform: translateX(-50%); } }
+
+    /* ---------------------------------------------------------- sections */
+    section { padding: 88px 0; border-top: 1px solid var(--line-2); }
+    h2 { font-family: var(--display); font-weight: 700; letter-spacing: -.03em; font-size: clamp(26px, 3.8vw, 40px); line-height: 1.1; margin: 0 0 14px; max-width: 22ch; }
+    .sub { color: var(--ink-soft); max-width: 56ch; margin: 0 0 42px; font-size: 15.5px; }
+
+    /* serviços */
+    .services { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; border-top: 1px solid var(--line); }
+    .svc { position: relative; display: grid; grid-template-columns: 46px 1fr; gap: 4px 14px; padding: 22px 10px 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding-left .2s; }
+    .svc::before { content: ""; position: absolute; left: -14px; right: -14px; top: 0; bottom: 0; z-index: -1; background: linear-gradient(90deg, rgba(149, 255, 119, .07), transparent 70%); opacity: 0; transition: opacity .2s; border-radius: 8px; }
+    .svc:hover::before { opacity: 1; }
+    .svc:hover { padding-left: 10px; }
+    .svc-n { font-family: var(--mono); font-size: 11px; color: var(--ink-dim); padding-top: 7px; }
+    .svc h3 { font-family: var(--display); font-size: 17.5px; font-weight: 600; margin: 0 0 3px; letter-spacing: -.01em; }
+    .svc p { margin: 0; font-size: 13.8px; color: var(--ink-soft); grid-column: 2; }
+
+    /* processo */
+    .proc { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 34px; border-top: 1px solid var(--line); }
+    .step { position: relative; padding: 26px 20px 26px 0; border-right: 1px solid var(--line); }
+    .step:last-child { border-right: 0; }
+    .step::before { content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 4px rgba(149, 255, 119, .12); }
+    .step .n { font-family: var(--mono); font-size: 11px; color: var(--brand); letter-spacing: .12em; }
+    .step h4 { font-family: var(--display); font-size: 15px; margin: 8px 0 6px; font-weight: 600; }
+    .step p { margin: 0; font-size: 13.2px; color: var(--ink-soft); }
+    .proc-note { margin: 26px 0 0; font-family: var(--mono); font-size: 12px; color: var(--ink-dim); }
+
+    /* sobre */
+    .about { display: grid; grid-template-columns: 1.25fr .75fr; gap: 56px; align-items: start; }
+    .about p { color: var(--ink-soft); font-size: 15.5px; margin: 0 0 16px; max-width: 60ch; }
+    .about p b { color: var(--ink); font-weight: 600; }
+    .side-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; position: sticky; top: 92px; }
+    .side-card h3 { font-family: var(--display); font-size: 14px; margin: 0 0 12px; color: var(--ink); }
+    .side-card ul { list-style: none; margin: 0; padding: 0; }
+    .side-card li { position: relative; padding: 8px 0 8px 20px; font-size: 13.6px; color: var(--ink-soft); border-bottom: 1px solid var(--line-2); }
+    .side-card li:last-child { border-bottom: 0; }
+    .side-card li::before { content: "→"; position: absolute; left: 0; color: var(--brand); font-size: 12px; }
+    .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+    .stack span { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+
+    /* contato */
+    .contact { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .contact-inner {
+      border: 1px solid rgba(149, 255, 119, .28); border-radius: 24px; padding: 52px 44px;
+      background:
+        radial-gradient(80% 120% at 0% 0%, rgba(149, 255, 119, .12), transparent 55%),
+        radial-gradient(70% 120% at 100% 100%, rgba(27, 2, 164, .5), transparent 60%),
+        #0b0e0f;
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: 36px; align-items: center;
+    }
+    .contact-inner h2 { font-size: clamp(28px, 4.4vw, 44px); margin-bottom: 10px; max-width: 18ch; }
+    .contact-inner p { color: var(--ink-soft); margin: 0 0 24px; max-width: 44ch; }
+    .contact-links { display: grid; gap: 8px; }
+    .contact-links a { display: flex; align-items: center; justify-content: space-between; gap: 14px; text-decoration: none; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; background: rgba(8, 9, 10, .45); transition: .18s; }
+    .contact-links a:hover { border-color: var(--brand); background: rgba(149, 255, 119, .06); }
+    .contact-links small { font-family: var(--mono); font-size: 10.5px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: .1em; display: block; }
+    .contact-links b { font-weight: 500; font-size: 14px; }
+    .contact-links .go { color: var(--brand); font-family: var(--mono); font-size: 13px; }
+
+    /* footer */
+    footer.site { border-top: 1px solid var(--line); margin-top: 88px; padding: 40px 0 30px; background: #060707; }
+    .foot { max-width: var(--max); margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+    .foot img { width: 190px; opacity: .9; }
+    .foot h4 { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); margin: 0 0 12px; font-weight: 500; }
+    .foot a, .foot p { display: block; color: var(--ink-soft); text-decoration: none; font-size: 13.4px; margin: 0 0 8px; }
+    .foot a:hover { color: var(--brand); }
+    .foot-bottom { max-width: var(--max); margin: 34px auto 0; padding: 18px 24px 0; border-top: 1px solid var(--line-2); display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; font-size: 11.8px; color: var(--ink-dim); font-family: var(--mono); }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.2, .7, .3, 1), transform .6s cubic-bezier(.2, .7, .3, 1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ------------------------------------------------------------ mobile */
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .term { max-width: 460px; }
+      .services { grid-template-columns: 1fr; }
+      .proc { grid-template-columns: 1fr 1fr; }
+      .step { border-right: 0; border-bottom: 1px solid var(--line); padding-right: 16px; }
+      .about { grid-template-columns: 1fr; gap: 28px; }
+      .side-card { position: static; }
+      .contact-inner { grid-template-columns: 1fr; padding: 34px 26px; }
+      .foot { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      html { scroll-padding-top: 72px; }
+      .nav { padding: 14px 18px; gap: 12px; }
+      .links, .nav-cta { display: none; }
+      .burger { display: block; }
+      .menu.open { display: grid; gap: 2px; padding: 8px 18px 16px; background: rgba(8, 9, 10, .97); border-bottom: 1px solid var(--line); }
+      .menu.open a { text-decoration: none; color: var(--ink); padding: 12px 0; border-bottom: 1px solid var(--line-2); font-size: 15px; }
+      .menu.open a:last-child { color: var(--brand); border-bottom: 0; }
+      .hero { padding: 104px 0 56px; }
+      .hero-copy { font-size: 15.5px; }
+      section { padding: 60px 0; }
+      .proc { grid-template-columns: 1fr; }
+      .step { padding: 20px 0; }
+      .contact { padding: 0 14px; }
+      .contact-inner { padding: 28px 20px; border-radius: 18px; }
+      .foot { grid-template-columns: 1fr; gap: 24px; }
+      footer.site { margin-top: 60px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
-<body>
-  <div class="bg-orb orb-a" aria-hidden="true"></div>
-  <div class="bg-orb orb-b" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="#top" aria-label="Portello Labs">
-        <img class="brand-icon" src="assets/logo/icone-verde-neon.png" alt="" width="28" height="28" />
-        <span class="brand-text">
-          <span class="brand-main">Portello Labs</span>
-          <span class="brand-sub">Composing problems into solutions</span>
-        </span>
+<body>
+  <a class="skip" href="#servicos">Pular para o conteúdo</a>
+
+  <header class="top" id="top">
+    <div class="nav">
+      <a class="mark" href="#top" aria-label="Portello Labs, início">
+        <img src="assets/logo/icone-verde-neon.png" alt="" />
+        <span>portello<i>.labs</i></span>
       </a>
-      <nav class="nav" id="main-nav" aria-label="Navegação principal">
+      <nav class="links" aria-label="Seções">
         <a href="#servicos">Serviços</a>
-        <a href="/mentorias">Mentorias</a>
         <a href="#processo">Processo</a>
         <a href="#sobre">Sobre</a>
-        <a href="#contato">Contato</a>
-        <a href="en/" hreflang="en">EN</a>
+        <a href="/mentorias">Mentorias</a>
+        <a href="/projetos">Projetos</a>
       </nav>
-      <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <a class="nav-cta" href="https://wa.me/5511986993010" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
+    <nav class="menu" id="menu" aria-label="Menu">
+      <a href="#servicos">Serviços</a>
+      <a href="#processo">Processo</a>
+      <a href="#sobre">Sobre</a>
+      <a href="/mentorias">Mentorias</a>
+      <a href="/projetos">Projetos</a>
+      <a href="#contato">Contato →</a>
+    </nav>
   </header>
 
-  <main id="top">
+  <main>
     <section class="hero">
-      <img class="hero-pattern" src="assets/pattern/fluxo-verde-azul.png" alt="" aria-hidden="true" />
-      <div class="container hero-grid">
+      <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow">Tech Services • Freelance • Consulting</p>
-          <h1>Soluções de TI para destravar o próximo passo do seu negócio.</h1>
+          <p class="eyebrow">freelance · consultoria · software sob medida</p>
+          <h1>Seu próximo passo em software, <em>sem drama</em>.</h1>
           <p class="hero-copy">
-            Atendimento especializado para pequenos projetos e freelas de alto impacto: websites, bots,
-            automações, sistemas sob medida e integrações de pagamento.
+            Sites, bots de WhatsApp, automações, IA e sistemas sob medida — feitos por quem
+            <b>programa há 10+ anos</b> e sabe explicar o que está fazendo.
           </p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="https://wa.me/5511986993010" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
-            <a class="btn btn-secondary" href="https://calendar.app.google/7jMRsV2HJP9zzm17A" target="_blank" rel="noopener noreferrer">Agendar call</a>
+          <div class="cta-row">
+            <a class="btn primary" href="https://wa.me/5511986993010" target="_blank" rel="noopener noreferrer">Falar no WhatsApp <span class="arrow">→</span></a>
+            <a class="btn" href="https://calendar.app.google/7jMRsV2HJP9zzm17A" target="_blank" rel="noopener noreferrer">Agendar call</a>
           </div>
-          <ul class="quick-info">
-            <li><strong>Telefone:</strong> 11 986993010</li>
-            <li><strong>Email:</strong> contato@portellolabs.co</li>
+          <ul class="proof">
+            <li><b>10+ anos</b>produto e engenharia</li>
+            <li><b>60/40</b>entrada + entrega</li>
+            <li><b>NF</b>e contrato digital</li>
           </ul>
         </div>
-        <aside class="hero-card reveal">
-          <h2>Como funciona</h2>
-          <ol>
-            <li>Briefing inicial e alinhamento de escopo.</li>
-            <li>Requisitos e cronograma organizados no Notion.</li>
-            <li>Entregas incrementais com calls de acompanhamento.</li>
-            <li>Aprovação final e handoff com suporte.</li>
-          </ol>
-          <p class="pill">Pagamento: 60% adiantado + 40% na entrega</p>
-          <p class="pill">Contrato digital: DocuSign ou Gov.br</p>
-          <p class="pill">Emissão de nota fiscal</p>
+
+        <aside class="term" aria-label="Resumo de como o trabalho é conduzido">
+          <div class="term-bar"><i></i><i></i><i></i><span>portello — zsh</span></div>
+          <div class="term-body">
+            <div><span class="p">$</span> <span class="k">portello status</span></div>
+            <div><span class="c">briefing</span> <span class="ok">ok</span> escopo alinhado</div>
+            <div><span class="c">planejamento</span> <span class="ok">ok</span> backlog no notion</div>
+            <div><span class="c">entregas</span> <span class="ok">ok</span> incrementais</div>
+            <div><span class="c">suporte</span> <span class="warn">30 dias inclusos</span></div>
+            <div><span class="p">$</span> <span class="k">contato --agora</span> <span class="caret"></span></div>
+          </div>
         </aside>
       </div>
     </section>
 
-    <section class="section" id="servicos">
-      <div class="container">
-        <p class="eyebrow">Nossos Serviços</p>
-        <h2>Pacotes práticos para resolver dor real</h2>
-        <div class="cards">
-          <article class="card reveal">
-            <img class="card-icon" src="assets/icons/automacao.png" alt="" />
-            <h3>Bots de WhatsApp</h3>
-            <p>Atendimento automatizado 24/7, captura de leads e integração com CRM/planilhas.</p>
-          </article>
-          <article class="card reveal">
-            <img class="card-icon" src="assets/icons/acesso.png" alt="" />
-            <h3>Sites Interativos</h3>
-            <p>Site responsivo, rápido e otimizado para SEO, com foco em conversão.</p>
-          </article>
-          <article class="card reveal">
-            <img class="card-icon" src="assets/icons/inteligencia.png" alt="" />
-            <h3>Assistentes de IA</h3>
-            <p>Chatbots e agentes com GPT para atendimento, recomendações e automações.</p>
-          </article>
-          <article class="card reveal">
-            <img class="card-icon" src="assets/icons/estrutura.png" alt="" />
-            <h3>Sistemas Customizados</h3>
-            <p>Backend, APIs e banco de dados sob medida para o core do seu negócio.</p>
-          </article>
-          <article class="card reveal">
-            <img class="card-icon" src="assets/icons/integracao.png" alt="" />
-            <h3>Integração de Pagamentos</h3>
-            <p>PIX, cartão, boleto e notificações para fluxo de vendas automatizado.</p>
-          </article>
-          <article class="card reveal">
-            <img class="card-icon" src="assets/icons/solucao.png" alt="" />
-            <h3>Plataformas Completas</h3>
-            <p>E-commerce e áreas de membros com painel de gestão e escalabilidade.</p>
-          </article>
-          <article class="card reveal">
-            <img class="card-icon" src="assets/icons/dados.png" alt="" />
-            <h3>Automações Empresariais</h3>
-            <p>Scripts para eliminar tarefas repetitivas e gerar relatórios de forma confiável.</p>
-          </article>
-          <article class="card reveal">
-            <img class="card-icon" src="assets/icons/seguranca.png" alt="" />
-            <h3>Suporte Pós-Entrega</h3>
-            <p>30 dias de suporte, treinamento básico e refinamentos para mobile.</p>
-          </article>
-        </div>
+    <div class="strip" aria-hidden="true">
+      <div class="strip-track">
+        <span>golang</span><span>elixir</span><span>typescript</span><span>python</span><span>clojure</span><span>react</span><span>node.js</span><span>postgres</span><span>docker</span><span>aws</span>
+        <span>golang</span><span>elixir</span><span>typescript</span><span>python</span><span>clojure</span><span>react</span><span>node.js</span><span>postgres</span><span>docker</span><span>aws</span>
       </div>
-    </section>
+    </div>
 
-    <section class="section" id="ferramentas">
-      <div class="container">
-        <p class="eyebrow">Open source, feito aqui</p>
-        <h2>Ferramentas que a gente usa e mantém</h2>
-        <p class="section-sub" style="max-width:62ch;color:var(--ink-soft)">
-          Projetos de verdade, em produção no estúdio — não demo de portfólio.
-        </p>
-        <div class="tools">
-          <a class="tool reveal" href="/crate-rat">
-            <pre class="tool-rat" aria-hidden="true">   ▄▄▄▄▄▄
-  █ ●  ● █▄▄▄▄▄▄▄▄▄
-  █▄  ▬  ▄█        ▀▄▄
-   ▀█▄▄█▀             ▀▄▄▄</pre>
-            <h3>crate-rat</h3>
-            <span class="tool-tag">rust · tui</span>
-            <p>App de terminal pra quem mantém o mesmo crate espelhado em vários discos: playlists por pasta, sync por disco, import de Spotify/SoundCloud/Tidal.</p>
-            <span class="tool-go">abrir →</span>
+    <section id="servicos">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">serviços</p>
+          <h2>Pacotes práticos para resolver dor real</h2>
+          <p class="sub">Cada frente pode ser um freela fechado ou parte de um projeto maior. Escopo, prazo e preço definidos antes de começar.</p>
+        </div>
+
+        <div class="services reveal">
+          <a class="svc" href="#contato">
+            <span class="svc-n">01</span>
+            <div><h3>Bots de WhatsApp</h3><p>Atendimento automatizado 24/7, captura de leads e integração com CRM ou planilhas.</p></div>
           </a>
-          <a class="tool reveal" href="/tidal">
-            <pre class="tool-rat" aria-hidden="true">   ▄▄▄▄▄▄
-  █ ●  ● █▄▄▄▄▄▄▄▄▄
-  █▄  ▬  ▄█        ▀▄▄
-   ▀█▄▄█▀             ▀▄▄▄</pre>
-            <h3>tidal-rat</h3>
-            <span class="tool-tag">python · cli + web</span>
-            <p>O <code>tidal-dl-ng</code> numa cópia nossa (o upstream saiu do ar em 2026), com instalador de um comando e uma interface fechada pra baixar no servidor.</p>
-            <span class="tool-go">abrir →</span>
+          <a class="svc" href="#contato">
+            <span class="svc-n">02</span>
+            <div><h3>Sites interativos</h3><p>Site responsivo, rápido e otimizado para SEO, com foco em conversão.</p></div>
+          </a>
+          <a class="svc" href="#contato">
+            <span class="svc-n">03</span>
+            <div><h3>Assistentes de IA</h3><p>Chatbots e agentes com GPT para atendimento, recomendações e automações.</p></div>
+          </a>
+          <a class="svc" href="#contato">
+            <span class="svc-n">04</span>
+            <div><h3>Sistemas customizados</h3><p>Backend, APIs e banco de dados sob medida para o core do seu negócio.</p></div>
+          </a>
+          <a class="svc" href="#contato">
+            <span class="svc-n">05</span>
+            <div><h3>Integração de pagamentos</h3><p>PIX, cartão, boleto e notificações para fluxo de vendas automatizado.</p></div>
+          </a>
+          <a class="svc" href="#contato">
+            <span class="svc-n">06</span>
+            <div><h3>Plataformas completas</h3><p>E-commerce e áreas de membros com painel de gestão e escalabilidade.</p></div>
+          </a>
+          <a class="svc" href="#contato">
+            <span class="svc-n">07</span>
+            <div><h3>Automações empresariais</h3><p>Scripts para eliminar tarefas repetitivas e gerar relatórios confiáveis.</p></div>
+          </a>
+          <a class="svc" href="#contato">
+            <span class="svc-n">08</span>
+            <div><h3>Suporte pós-entrega</h3><p>30 dias de suporte, treinamento básico e refinamentos para mobile.</p></div>
           </a>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="processo">
-      <div class="container process-grid">
-        <div>
-          <p class="eyebrow">Processo de Trabalho</p>
+    <section id="processo">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">processo</p>
           <h2>Transparência do primeiro contato até a entrega</h2>
-          <p>
-            Cada projeto é conduzido com etapas claras, documentação contínua e checkpoints de validação.
-            O objetivo é reduzir risco, acelerar decisões e manter você no controle.
-          </p>
+          <p class="sub">Etapas claras, documentação contínua e checkpoints de validação. O objetivo é reduzir risco e manter você no controle.</p>
         </div>
-        <div class="timeline reveal">
-          <p><strong>1. Diagnóstico:</strong> call inicial via Calendly ou Google Agenda.</p>
-          <p><strong>2. Planejamento:</strong> requisitos e backlog documentados no Notion.</p>
-          <p><strong>3. Execução:</strong> entregas progressivas com demonstrações recorrentes.</p>
-          <p><strong>4. Formalização:</strong> contrato padrão digital para segurança de ambas as partes.</p>
-          <p><strong>5. Pagamento PJ:</strong> cobrança via conta PJ Nubank.</p>
+
+        <div class="proc reveal">
+          <div class="step"><span class="n">01</span><h4>Diagnóstico</h4><p>Call inicial via Calendly ou Google Agenda pra entender o problema.</p></div>
+          <div class="step"><span class="n">02</span><h4>Planejamento</h4><p>Requisitos e backlog documentados no Notion, com cronograma.</p></div>
+          <div class="step"><span class="n">03</span><h4>Execução</h4><p>Entregas progressivas com demonstrações recorrentes.</p></div>
+          <div class="step"><span class="n">04</span><h4>Formalização</h4><p>Contrato padrão digital (DocuSign ou Gov.br) pra segurança dos dois lados.</p></div>
+          <div class="step"><span class="n">05</span><h4>Pagamento PJ</h4><p>60% adiantado e 40% na entrega, com nota fiscal.</p></div>
         </div>
+        <p class="proc-note">// cobrança via conta PJ · Nubank</p>
       </div>
     </section>
 
-    <section class="section" id="sobre">
-      <div class="container about-grid">
-        <div class="about-panel reveal">
-          <p class="eyebrow">Sobre Mim</p>
+    <section id="sobre">
+      <div class="wrap about">
+        <div class="reveal">
+          <p class="eyebrow">sobre</p>
           <h2>Ana Luiza Portello Bastos</h2>
           <p>
-            Desenvolvedora de software com mais de 10 anos de experiência em empresas nacionais e multinacionais,
-            com foco em sistemas distribuídos, APIs e soluções escaláveis.
+            Desenvolvedora de software com <b>mais de 10 anos</b> de experiência em empresas nacionais e
+            multinacionais, com foco em sistemas distribuídos, APIs e soluções escaláveis.
           </p>
           <p>
-            Formada em Ciência da Computação pela PUC-SP e pós-graduanda em Docência no Ensino Superior.
+            Formada em Ciência da Computação pela <b>PUC-SP</b> e pós-graduanda em Docência no Ensino Superior.
             Experiência com Golang, Clojure, Elixir, TypeScript, Python, Java, React e Node.js.
           </p>
           <p>
-            Além do desenvolvimento, atuo em mentoria e educação tech para apoiar equipes, empreendedores
-            e profissionais em transformação digital.
+            Além do desenvolvimento, atuo em <b>mentoria e educação tech</b> para apoiar equipes,
+            empreendedores e profissionais em transformação digital.
           </p>
+          <div class="stack" aria-label="Tecnologias">
+            <span>go</span><span>elixir</span><span>clojure</span><span>typescript</span><span>python</span><span>java</span><span>react</span><span>node</span><span>postgres</span><span>docker</span>
+          </div>
         </div>
-        <div class="about-panel reveal">
+
+        <div class="side-card reveal">
           <h3>Diferenciais</h3>
-          <ul class="checklist">
-            <li>Preços tabelados e transparentes.</li>
-            <li>Arquitetura pensada para crescimento.</li>
-            <li>Comunicação objetiva e acompanhamento frequente.</li>
-            <li>Experiência prática com PMEs, startups e times tech.</li>
-            <li>Visão técnica e didática para acelerar adoção.</li>
+          <ul>
+            <li>Preços tabelados e transparentes</li>
+            <li>Arquitetura pensada para crescimento</li>
+            <li>Comunicação objetiva e acompanhamento frequente</li>
+            <li>Experiência prática com PMEs, startups e times tech</li>
+            <li>Visão técnica e didática pra acelerar adoção</li>
           </ul>
+          <div class="stack">
+            <span>remoto</span><span>são paulo</span><span>pj</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-contact" id="contato">
-      <div class="container contact-wrap reveal">
-        <p class="eyebrow">Contato</p>
-        <h2>Vamos tirar sua ideia do papel?</h2>
-        <p>
-          Para freelas rápidos ou projetos de médio prazo, entre em contato e receba um direcionamento inicial sem custo.
-        </p>
-        <div class="contact-list">
-          <a href="https://wa.me/5511986993010" target="_blank" rel="noopener noreferrer">WhatsApp: 11 986993010</a>
-          <a href="mailto:contato@portellolabs.co">Email: contato@portellolabs.co</a>
-          <a href="https://calendar.app.google/7jMRsV2HJP9zzm17A" target="_blank" rel="noopener noreferrer">Agendar call online</a>
+    <section id="contato" style="border-top:0;padding:0 0 10px">
+      <div class="contact">
+        <div class="contact-inner reveal">
+          <div>
+            <p class="eyebrow">contato</p>
+            <h2>Vamos tirar sua ideia do papel?</h2>
+            <p>Freelas rápidos ou projetos de médio prazo: me conta o que você precisa e recebe um direcionamento inicial sem custo.</p>
+            <a class="btn primary" href="https://wa.me/5511986993010" target="_blank" rel="noopener noreferrer">Começar uma conversa <span class="arrow">→</span></a>
+          </div>
+
+          <div class="contact-links">
+            <a href="https://wa.me/5511986993010" target="_blank" rel="noopener noreferrer">
+              <span><small>whatsapp</small><b>11 98699-3010</b></span><span class="go">→</span>
+            </a>
+            <a href="mailto:contato@portellolabs.co">
+              <span><small>email</small><b>contato@portellolabs.co</b></span><span class="go">→</span>
+            </a>
+            <a href="https://calendar.app.google/7jMRsV2HJP9zzm17A" target="_blank" rel="noopener noreferrer">
+              <span><small>agenda</small><b>agendar call online</b></span><span class="go">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-wrap">
-      <img class="footer-logo" src="assets/logo/assinatura-verde-neon.png" alt="Portello Labs - Composing problems into solutions" />
-      <div class="footer-links">
-        <p>Portello Consultoria em Tecnologia da Informação</p>
-        <p>CNPJ: 55.928.230/0001-07</p>
-        <p><a href="politica-de-privacidade/" rel="noopener">Política de Privacidade (PT)</a></p>
+  <footer class="site">
+    <div class="foot">
+      <div>
+        <img src="assets/logo/assinatura-verde-neon.png" alt="Portello Labs — Composing problems into solutions" />
+        <p style="margin-top:14px;max-width:34ch">Consultoria e desenvolvimento de software. Freelas, automação e produtos sob medida.</p>
       </div>
+      <div>
+        <h4>site</h4>
+        <a href="#servicos">Serviços</a>
+        <a href="#processo">Processo</a>
+        <a href="#sobre">Sobre</a>
+        <a href="/projetos">Projetos</a>
+      </div>
+      <div>
+        <h4>mais</h4>
+        <a href="/mentorias">Mentorias e aulas</a>
+        <a href="/crate-rat">crate-rat</a>
+        <a href="/tidal">tidal-rat</a>
+        <a href="politica-de-privacidade/">Política de privacidade</a>
+        <a href="en/" hreflang="en">English version</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Portello Consultoria em Tecnologia da Informação · CNPJ 55.928.230/0001-07</span>
+      <span>© 2026 · feito em são paulo</span>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+    var head = document.getElementById("top");
+    var onScroll = function () { head.classList.toggle("scrolled", window.scrollY > 12); };
+    onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+
+    var burger = document.getElementById("burger");
+    var menu = document.getElementById("menu");
+    burger.addEventListener("click", function () {
+      var open = menu.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.textContent = open ? "Fechar" : "Menu";
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") {
+        menu.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+        burger.textContent = "Menu";
+      }
+    });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: .12, rootMargin: "0px 0px -40px" });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+    var ids = ["servicos", "processo", "sobre"];
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll(".links a"));
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
+  </script>
 </body>
+
 </html>
