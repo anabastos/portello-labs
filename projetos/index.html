@@ -76,10 +76,16 @@
     .proj:hover .thumb svg { transform: scale(1.03); }
 
     .thumb { aspect-ratio: 16 / 10; background: #0b0e0f; border-bottom: 1px solid var(--line); overflow: hidden; }
-    .thumb svg { width: 100%; height: 100%; display: block; transition: transform .4s ease; }
+    .thumb svg, .thumb img { width: 100%; height: 100%; display: block; transition: transform .4s ease; }
+    .thumb img { object-fit: cover; }
+    .thumb.logo { display: flex; align-items: center; justify-content: center; padding: 30px; }
+    .thumb.logo img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+    .thumb.plate { background: #fffcF0; display: flex; align-items: center; justify-content: center; padding: 26px; }
+    .thumb.plate img { object-fit: contain; }
     .body { padding: 15px 17px 17px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
     h3 { font-family: "Sora", sans-serif; font-size: 16px; margin: 0; color: var(--ink); }
+    .year { margin-left: auto; font-family: var(--mono); font-size: 10.5px; color: var(--ink-dim); letter-spacing: .06em; }
     .lang { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
     p { margin: 0; font-size: 13.4px; color: var(--ink-soft); }
     .go { margin-top: auto; padding-top: 8px; font-family: var(--mono); font-size: 11.5px; color: var(--brand); }
@@ -152,7 +158,7 @@
               </g>
             </svg></div>
           <div class="body">
-            <div class="top"><h3>crate-rat</h3><span class="lang">rust</span></div>
+            <div class="top"><h3>crate-rat</h3><span class="lang">rust</span><span class="year">2026</span></div>
             <p>App de terminal pra manter o mesmo crate de DJ espelhado em vários discos — playlists por pasta, sync por disco, import de Spotify/SoundCloud/Tidal.</p>
             <span class="go">portellolabs.co/crate-rat →</span>
           </div>
@@ -169,7 +175,7 @@
               <path d="M160 138v26m0 0l-9-9m9 9l9-9" stroke="#95ff77" stroke-width="2.5" fill="none" stroke-linecap="round"/>
             </svg></div>
           <div class="body">
-            <div class="top"><h3>tidal-rat</h3><span class="lang">python</span></div>
+            <div class="top"><h3>tidal-rat</h3><span class="lang">python</span><span class="year">2026</span></div>
             <p>O <code>tidal-dl-ng</code> numa cópia própria (o upstream saiu do ar em 2026), com instalador de um comando e interface fechada pra baixar no servidor.</p>
             <span class="go">portellolabs.co/tidal →</span>
           </div>
@@ -193,70 +199,34 @@
               </g>
             </svg></div>
           <div class="body">
-            <div class="top"><h3>rambdacast</h3><span class="lang">node · hls</span></div>
+            <div class="top"><h3>rambdacast</h3><span class="lang">node · hls</span><span class="year">2026</span></div>
             <p>Pipeline de live streaming próprio: OBS manda RTMP, o serviço sobe o MediaMTX e entrega HLS pra página de watch.</p>
             <span class="go">app.portellolabs.co/watch →</span>
           </div>
         </a>
 
         <a class="proj" href="https://anabastos.me/faceteer/" data-tag="tool">
-          <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
-              <rect width="320" height="200" fill="#0b0e0f"/>
-              <g stroke="#95ff77" fill="none" stroke-width="2">
-                <rect x="46" y="38" width="228" height="124" rx="8" opacity=".85"/>
-                <path d="M46 66h228" opacity=".6"/>
-                <circle cx="62" cy="52" r="3" fill="#95ff77" stroke="none"/>
-                <circle cx="74" cy="52" r="3" fill="#95ff77" stroke="none" opacity=".6"/>
-                <circle cx="86" cy="52" r="3" fill="#95ff77" stroke="none" opacity=".35"/>
-              </g>
-              <g stroke="#95ff77" fill="none" stroke-width="1.6" opacity=".55">
-                <circle cx="96" cy="98" r="13"/><circle cx="160" cy="98" r="13"/><circle cx="224" cy="98" r="13"/>
-                <circle cx="96" cy="138" r="13"/><circle cx="160" cy="138" r="13"/><circle cx="224" cy="138" r="13"/>
-              </g>
-            </svg></div>
+          <div class="thumb logo"><img src="assets/faceteer-logo.png" alt="faceteer" loading="lazy"></div>
           <div class="body">
-            <div class="top"><h3>faceteer</h3><span class="lang">javascript</span></div>
+            <div class="top"><h3>faceteer</h3><span class="lang">javascript</span><span class="year">2019</span></div>
             <p>Scraper de Facebook com Puppeteer, com visualizador no navegador.</p>
             <span class="go">anabastos.me/faceteer →</span>
           </div>
         </a>
 
         <a class="proj" href="https://www.npmjs.com/package/daledale" data-tag="tool">
-          <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
-              <rect width="320" height="200" fill="#0b0e0f"/>
-              <g stroke="#95ff77" fill="none" stroke-width="2" stroke-linejoin="round">
-                <path d="M160 58l54 28v46l-54 28-54-28V86z" opacity=".85"/>
-                <path d="M160 58v46m0 0l54-18M160 104l-54-18" opacity=".5"/>
-              </g>
-              <g stroke="#95ff77" stroke-width="2" fill="none" stroke-linecap="round">
-                <path d="M238 84v34"/>
-                <path d="M238 84l18-5v34"/>
-              </g>
-              <circle cx="232" cy="120" r="6" fill="#95ff77" stroke="none"/>
-              <circle cx="250" cy="115" r="6" fill="#95ff77" stroke="none" opacity=".7"/>
-            </svg></div>
+          <div class="thumb"><img src="assets/daledale.jpg" alt="daledale" loading="lazy"></div>
           <div class="body">
-            <div class="top"><h3>daledale</h3><span class="lang">javascript</span></div>
+            <div class="top"><h3>daledale</h3><span class="lang">javascript</span><span class="year">2019</span></div>
             <p>Pacote no npm: 🕺🍻 dale dale dale dale PQP.</p>
             <span class="go">npmjs.com/package/daledale →</span>
           </div>
         </a>
 
         <a class="proj" href="https://github.com/Buzzlabs/brazilian-utils" target="_blank" rel="noopener" data-tag="tool">
-          <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
-              <rect width="320" height="200" fill="#0b0e0f"/>
-              <g stroke="#95ff77" fill="none" stroke-width="2" opacity=".85">
-                <rect x="46" y="58" width="228" height="30" rx="6"/>
-                <rect x="46" y="98" width="228" height="30" rx="6" opacity=".55"/>
-              </g>
-              <g font-family="JetBrains Mono, monospace" font-size="15" fill="#95ff77">
-                <text x="60" y="79" opacity=".9">000.000.000-00</text>
-                <text x="60" y="119" opacity=".55">00.000.000/0001-00</text>
-              </g>
-              <path d="M150 152l14 14 26-30" stroke="#95ff77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg></div>
+          <div class="thumb plate"><img src="assets/bu-logo.png" alt="Brazilian Utils" loading="lazy"></div>
           <div class="body">
-            <div class="top"><h3>brazilian-utils</h3><span class="lang">typescript</span></div>
+            <div class="top"><h3>brazilian-utils</h3><span class="lang">typescript</span><span class="year">2026</span></div>
             <p>Utilidades pra dados brasileiros (CPF, CNPJ, CEP, telefone, datas). Contribuidora — 28 commits.</p>
             <span class="go">github.com/Buzzlabs/brazilian-utils →</span>
           </div>
@@ -281,7 +251,7 @@
               </g>
             </svg></div>
           <div class="body">
-            <div class="top"><h3>GambiConf</h3><span class="lang">svelte</span></div>
+            <div class="top"><h3>GambiConf</h3><span class="lang">svelte</span><span class="year">2022</span></div>
             <p>Site da conferência Blow Your Mind — programação, ingressos e conteúdo do evento.</p>
             <span class="go">gambiconf.dev →</span>
           </div>
@@ -303,7 +273,7 @@
               <rect x="56" y="158" width="92" height="2" fill="#95ff77" opacity=".3"/>
             </svg></div>
           <div class="body">
-            <div class="top"><h3>anabastos.me/dj</h3><span class="lang">html</span></div>
+            <div class="top"><h3>anabastos.me/dj</h3><span class="lang">html</span><span class="year">2026</span></div>
             <p>Meu site de DJ: sets, datas, mídia kit e feed de eventos.</p>
             <span class="go">anabastos.me/dj →</span>
           </div>
@@ -319,7 +289,7 @@
               <path d="M88 142h96" stroke="#95ff77" stroke-width="2" opacity=".3" stroke-linecap="round"/>
             </svg></div>
           <div class="body">
-            <div class="top"><h3>blog</h3><span class="lang">static</span></div>
+            <div class="top"><h3>blog</h3><span class="lang">static</span><span class="year">2026</span></div>
             <p>Textos sobre código, música e o que mais der na telha.</p>
             <span class="go">blog.anabastos.me →</span>
           </div>
@@ -337,7 +307,7 @@
               <path d="M210 168l16 12" stroke="#95ff77" stroke-width="3" opacity=".5" stroke-linecap="round"/>
             </svg></div>
           <div class="body">
-            <div class="top"><h3>mentorias</h3><span class="lang">serviço</span></div>
+            <div class="top"><h3>mentorias</h3><span class="lang">serviço</span><span class="year">2026</span></div>
             <p>Aulas de Computação e Matemática — planos, preços e agendamento.</p>
             <span class="go">portellolabs.co/mentorias →</span>
           </div>
@@ -362,28 +332,16 @@
               </g>
             </svg></div>
           <div class="body">
-            <div class="top"><h3>lang-brackets</h3><span class="lang">html</span></div>
+            <div class="top"><h3>lang-brackets</h3><span class="lang">html</span><span class="year">2018</span></div>
             <p>🥊 Bracket de linguagens de programação: escolha sua favorita até sobrar uma.</p>
             <span class="go">votar →</span>
           </div>
         </a>
 
         <a class="proj" href="https://anabastos.github.io/Unknown-Pleasures-Perlin-Noise/" data-tag="exp">
-          <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
-              <rect width="320" height="200" fill="#050505"/>
-              <g stroke="#cfcfcf" fill="none" stroke-width="1.1" opacity=".85">
-                <path d="M0 42c30-14 44 10 72 4s40-26 70-16 44 30 74 20 44-26 70-14 34 12 34 12"/>
-                <path d="M0 58c30-12 44 12 72 6s40-24 70-14 44 28 74 18 44-24 70-12 34 10 34 10"/>
-                <path d="M0 74c30-10 44 14 72 8s40-22 70-12 44 26 74 16 44-22 70-10 34 8 34 8"/>
-                <path d="M0 92c30-8 44 14 72 10s40-20 70-10 44 24 74 14 44-20 70-8 34 6 34 6"/>
-                <path d="M0 110c30-6 44 14 72 10s40-18 70-8 44 22 74 12 44-18 70-6 34 4 34 4"/>
-                <path d="M0 128c30-4 44 12 72 10s40-16 70-6 44 20 74 10 44-16 70-4 34 2 34 2"/>
-                <path d="M0 146c30-2 44 10 72 8s40-14 70-4 44 18 74 8 44-14 70-2 34 0 34 0"/>
-                <path d="M0 164c30 0 44 8 72 6s40-12 70-2 44 16 74 6 44-12 70 0 34-2 34-2"/>
-              </g>
-            </svg></div>
+          <div class="thumb"><img src="assets/unknown-pleasures.gif" alt="Unknown Pleasures, ruído de Perlin animado" loading="lazy"></div>
           <div class="body">
-            <div class="top"><h3>unknown pleasures</h3><span class="lang">javascript</span></div>
+            <div class="top"><h3>unknown pleasures</h3><span class="lang">javascript</span><span class="year">2016</span></div>
             <p>Ruído de Perlin gerando a capa do Joy Division, em tempo real.</p>
             <span class="go">ver →</span>
           </div>
@@ -402,7 +360,7 @@
               </g>
             </svg></div>
           <div class="body">
-            <div class="top"><h3>trabalho de computação gráfica</h3><span class="lang">javascript</span></div>
+            <div class="top"><h3>trabalho de computação gráfica</h3><span class="lang">javascript</span><span class="year">2016</span></div>
             <p>Projeto de CG da PUC-SP (2016) — cena 3D no navegador.</p>
             <span class="go">ver →</span>
           </div>
@@ -421,7 +379,7 @@
               <text x="152" y="150" font-family="JetBrains Mono, monospace" font-size="12" fill="#95ff77" opacity=".45">f ∘ g</text>
             </svg></div>
           <div class="body">
-            <div class="top"><h3>fp em javascript</h3><span class="lang">html</span></div>
+            <div class="top"><h3>fp em javascript</h3><span class="lang">html</span><span class="year">2017</span></div>
             <p>Material de estudo: programação funcional em JS, do zero.</p>
             <span class="go">ler →</span>
           </div>
@@ -440,7 +398,7 @@
               </g>
             </svg></div>
           <div class="body">
-            <div class="top"><h3>naruto-theme</h3><span class="lang">vscode theme</span></div>
+            <div class="top"><h3>naruto-theme</h3><span class="lang">vscode theme</span><span class="year">2019</span></div>
             <p>Tema do VS Code com o laranja do Naruto — instalável pela extensão.</p>
             <span class="go">github.com/anabastos/naruto-theme →</span>
           </div>
@@ -460,7 +418,7 @@
               <path d="M212 96l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="none" stroke="#95ff77" stroke-width="1.6" opacity=".8"/>
             </svg></div>
           <div class="body">
-            <div class="top"><h3>awesome-pesquisa</h3><span class="lang">curadoria</span></div>
+            <div class="top"><h3>awesome-pesquisa</h3><span class="lang">curadoria</span><span class="year">2018</span></div>
             <p>Lista de conteúdo de pesquisa em português — papers, cursos e referências.</p>
             <span class="go">github.com/anabastos/awesome-pesquisa →</span>
           </div>
