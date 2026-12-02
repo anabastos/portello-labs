@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projetos · Ana Bastos | Portello Labs</title>
+  <meta name="description" content="Tudo que a Ana Bastos construiu: ferramentas, sites, experimentos no navegador e coisas de terminal." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #151515;
+      --line: #2a2a2a;
+      --ink: #ededed;
+      --ink-soft: #8f8f8f;
+      --ink-dim: #5f5f5f;
+      --brand: #95ff77;
+      --accent: #1b02a4;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: radial-gradient(circle at 8% -10%, var(--accent) 0%, var(--bg) 40%), var(--bg);
+      color: var(--ink); line-height: 1.6; overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+    a { color: var(--brand); }
+
+    header.top { border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); background: rgba(10, 10, 10, .82); }
+    .nav { max-width: 1000px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 14px; font-size: 13.5px; }
+    .nav a { color: var(--ink-soft); text-decoration: none; }
+    .nav a:hover { color: var(--brand); }
+    .nav .brand { color: var(--ink); font-weight: 600; }
+    .nav .spacer { flex: 1; }
+
+    .hero { padding: 52px 0 26px; }
+    .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--brand); margin: 0 0 12px; }
+    h1 { font-family: "Sora", sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 46px); line-height: 1.06; letter-spacing: -.03em; margin: 0 0 14px; }
+    h1 em { color: var(--brand); font-style: normal; }
+    .lead { color: var(--ink-soft); font-size: 15.5px; max-width: 64ch; margin: 0 0 20px; }
+    .lead b { color: var(--ink); font-weight: 600; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .filters button {
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase;
+      color: var(--ink-soft); background: none; border: 1px solid var(--line);
+      border-radius: 999px; padding: 6px 12px; cursor: pointer; transition: .15s;
+    }
+    .filters button:hover { color: var(--brand); border-color: var(--brand); }
+    .filters button.on { color: #08120a; background: var(--brand); border-color: var(--brand); }
+
+    section { padding: 26px 0 6px; }
+    h2 { font-family: "Sora", sans-serif; font-size: 15px; letter-spacing: .02em; margin: 0 0 12px; color: var(--ink); }
+    h2 span { color: var(--ink-dim); font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-left: 8px; }
+    h2::before { content: "## "; color: var(--brand); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+
+    .proj {
+      display: flex; flex-direction: column; gap: 6px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px; text-decoration: none; color: inherit; transition: .18s;
+    }
+
+    .proj:hover { border-color: var(--brand); transform: translateY(-2px); }
+    .proj .top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .proj h3 { font-family: "Sora", sans-serif; font-size: 16px; margin: 0; color: var(--ink); }
+    .proj .lang { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+    .proj p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+    .proj .go { margin-top: 6px; font-family: var(--mono); font-size: 11.5px; color: var(--brand); }
+
+    .proj.feature { border-color: rgba(149, 255, 119, .35); background: linear-gradient(180deg, rgba(149, 255, 119, .06), var(--card)); }
+    .proj .rat { font-family: var(--mono); font-size: 10.5px; line-height: 1.1; color: var(--brand); white-space: pre; margin-bottom: 4px; text-shadow: 0 0 14px rgba(149, 255, 119, .3); }
+
+    .empty { color: var(--ink-dim); font-size: 13.5px; padding: 8px 0 20px; }
+
+    .cta { margin: 28px 0 10px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+    .cta p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; text-decoration: none; border-radius: 10px; padding: 11px 16px; border: 1px solid var(--line); color: var(--ink); transition: .16s; }
+    .btn:hover { border-color: var(--brand); color: var(--brand); }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: #08120a; }
+    .btn.primary:hover { background: #a6ff8c; color: #08120a; }
+
+    footer.bot { border-top: 1px solid var(--line); margin-top: 22px; padding: 22px 0 44px; font-size: 12.5px; color: var(--ink-dim); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+    footer.bot a { color: var(--ink-soft); text-decoration: none; }
+    footer.bot a:hover { color: var(--brand); }
+
+    @media (max-width: 620px) {
+      .nav a.hide-m { display: none; }
+      .cta { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <nav class="nav">
+      <a class="brand" href="https://portellolabs.co/">Portello Labs</a>
+      <span class="spacer"></span>
+      <a class="hide-m" href="/mentorias">mentorias</a>
+      <a class="hide-m" href="/crate-rat">crate-rat</a>
+      <a href="https://github.com/anabastos" target="_blank" rel="noopener">github →</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">projetos · ana bastos</p>
+      <h1>Tudo que eu <em>construí</em> e ainda está de pé</h1>
+      <p class="lead">
+        Ferramentas que uso de verdade, sites no ar, experimentos no navegador e coisas de terminal.
+        Se está aqui, abre — cada card leva pro projeto funcionando, não pra um mock.
+      </p>
+      <div class="filters" id="filters">
+        <button class="on" data-f="all">todos</button>
+        <button data-f="tool">ferramentas</button>
+        <button data-f="site">sites</button>
+        <button data-f="exp">experimentos</button>
+      </div>
+    </section>
+
+    <section data-group="tool">
+      <h2>Ferramentas <span>o que eu mantenho</span></h2>
+      <div class="grid">
+        <a class="proj feature" href="/crate-rat" data-tag="tool">
+          <div class="rat" aria-hidden="true">   ▄▄▄▄▄▄
+  █ ●  ● █▄▄▄▄▄▄▄▄▄
+  █▄  ▬  ▄█        ▀▄▄
+   ▀█▄▄█▀             ▀▄▄▄</div>
+          <div class="top"><h3>crate-rat</h3><span class="lang">rust</span></div>
+          <p>App de terminal pra manter o mesmo crate de DJ espelhado em vários discos — playlists por pasta, sync por disco, import de Spotify/SoundCloud/Tidal.</p>
+          <span class="go">portellolabs.co/crate-rat →</span>
+        </a>
+
+        <a class="proj feature" href="/tidal" data-tag="tool">
+          <div class="rat" aria-hidden="true">   ▄▄▄▄▄▄
+  █ ●  ● █▄▄▄▄▄▄▄▄▄
+  █▄  ▬  ▄█        ▀▄▄
+   ▀█▄▄█▀             ▀▄▄▄</div>
+          <div class="top"><h3>tidal-rat</h3><span class="lang">python</span></div>
+          <p>O <code>tidal-dl-ng</code> numa cópia própria (o upstream saiu do ar em 2026), com instalador de um comando e interface fechada pra baixar no servidor.</p>
+          <span class="go">portellolabs.co/tidal →</span>
+        </a>
+
+        <a class="proj" href="https://anabastos.me/faceteer/" data-tag="tool">
+          <div class="top"><h3>faceteer</h3><span class="lang">javascript</span></div>
+          <p>Scraper de Facebook com Puppeteer, com visualizador no navegador.</p>
+          <span class="go">anabastos.me/faceteer →</span>
+        </a>
+
+        <a class="proj" href="https://pipesines.fly.dev" data-tag="tool">
+          <div class="top"><h3>pipesines</h3><span class="lang">elixir</span></div>
+          <p>Elixir como instrumento musical — pipes e sequência no navegador.</p>
+          <span class="go">pipesines.fly.dev →</span>
+        </a>
+
+        <a class="proj" href="https://www.npmjs.com/package/daledale" data-tag="tool">
+          <div class="top"><h3>daledale</h3><span class="lang">javascript</span></div>
+          <p>Pacote no npm: 🕺🍻 dale dale dale dale PQP.</p>
+          <span class="go">npmjs.com/package/daledale →</span>
+        </a>
+      </div>
+    </section>
+
+    <section data-group="site">
+      <h2>Sites <span>no ar agora</span></h2>
+      <div class="grid">
+        <a class="proj" href="https://gambiconf.dev/" data-tag="site">
+          <div class="top"><h3>GambiConf</h3><span class="lang">svelte</span></div>
+          <p>Site da conferência Blow Your Mind — programação, ingressos e conteúdo do evento.</p>
+          <span class="go">gambiconf.dev →</span>
+        </a>
+
+        <a class="proj" href="https://anabastos.me/dj/" data-tag="site">
+          <div class="top"><h3>anabastos.me/dj</h3><span class="lang">html</span></div>
+          <p>Meu site de DJ: sets, datas, mídia kit e feed de eventos.</p>
+          <span class="go">anabastos.me/dj →</span>
+        </a>
+
+        <a class="proj" href="https://blog.anabastos.me/" data-tag="site">
+          <div class="top"><h3>blog</h3><span class="lang">static</span></div>
+          <p>Textos sobre código, música e o que mais der na telha.</p>
+          <span class="go">blog.anabastos.me →</span>
+        </a>
+
+        <a class="proj" href="/mentorias" data-tag="site">
+          <div class="top"><h3>mentorias</h3><span class="lang">serviço</span></div>
+          <p>Aulas de Computação e Matemática — planos, preços e agendamento.</p>
+          <span class="go">portellolabs.co/mentorias →</span>
+        </a>
+      </div>
+    </section>
+
+    <section data-group="exp">
+      <h2>Experimentos <span>coisas que eu fiz por curiosidade</span></h2>
+      <div class="grid">
+        <a class="proj" href="https://anabastos.me/pacman-palavras/" data-tag="exp">
+          <div class="top"><h3>pacman-palavras</h3><span class="lang">javascript</span></div>
+          <p>Pac-Man que come palavras — digitação e reflexo.</p>
+          <span class="go">jogar →</span>
+        </a>
+
+        <a class="proj" href="https://anabastos.me/lang-brackets/" data-tag="exp">
+          <div class="top"><h3>lang-brackets</h3><span class="lang">html</span></div>
+          <p>🥊 Bracket de linguagens de programação: escolha sua favorita até sobrar uma.</p>
+          <span class="go">votar →</span>
+        </a>
+
+        <a class="proj" href="https://anabastos.github.io/Unknown-Pleasures-Perlin-Noise/" data-tag="exp">
+          <div class="top"><h3>unknown pleasures</h3><span class="lang">javascript</span></div>
+          <p>Ruído de Perlin gerando a capa do Joy Division, em tempo real.</p>
+          <span class="go">ver →</span>
+        </a>
+
+        <a class="proj" href="https://anabastos.me/Trabalho-Computacao-Grafica/" data-tag="exp">
+          <div class="top"><h3>trabalho de computação gráfica</h3><span class="lang">javascript</span></div>
+          <p>Projeto de CG da PUC-SP (2016) — cena 3D no navegador.</p>
+          <span class="go">ver →</span>
+        </a>
+
+        <a class="proj" href="https://anabastos.me/Functional-Programming-In-Javascript/" data-tag="exp">
+          <div class="top"><h3>fp em javascript</h3><span class="lang">html</span></div>
+          <p>Material de estudo: programação funcional em JS, do zero.</p>
+          <span class="go">ler →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="empty" id="empty" style="display:none">nada nesse filtro.</div>
+
+    <div class="cta">
+      <p>Tem muito mais coisa que nunca virou site — repos, traduções e rascunhos.</p>
+      <a class="btn primary" href="https://github.com/anabastos" target="_blank" rel="noopener">ver todos os repos →</a>
+    </div>
+
+    <footer class="bot">
+      <span>Ana Luiza Portello Bastos · Portello Labs</span>
+      <span><a href="https://anabastos.me">anabastos.me</a> · <a href="https://portellolabs.co">portellolabs.co</a> · <a href="mailto:hello@anabastos.me">hello@anabastos.me</a></span>
+    </footer>
+  </main>
+
+  <script>
+    var btns = Array.prototype.slice.call(document.querySelectorAll("#filters button"));
+    var sections = Array.prototype.slice.call(document.querySelectorAll("section[data-group]"));
+    var items = Array.prototype.slice.call(document.querySelectorAll(".proj"));
+    var empty = document.getElementById("empty");
+
+    function apply(f) {
+      var shown = 0;
+      btns.forEach(function (b) { b.classList.toggle("on", b.dataset.f === f); });
+      items.forEach(function (el) {
+        var ok = f === "all" || el.dataset.tag === f;
+        el.style.display = ok ? "" : "none";
+        if (ok) shown++;
+      });
+      sections.forEach(function (s) {
+        var vis = Array.prototype.some.call(s.querySelectorAll(".proj"), function (el) { return el.style.display !== "none"; });
+        s.style.display = vis ? "" : "none";
+      });
+      empty.style.display = shown ? "none" : "";
+    }
+
+    btns.forEach(function (b) { b.addEventListener("click", function () { apply(b.dataset.f); }); });
+  </script>
+</body>
+
+</html>
