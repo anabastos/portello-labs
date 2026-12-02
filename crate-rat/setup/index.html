@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>crate-rat · setup passo a passo</title>
+  <meta name="description" content="Como ligar o crate-rat no Spotify, no Tidal e no SoundCloud — passo a passo, com o que é obrigatório e o que é opcional." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #141414;
+      --card-2: #1a1a1a;
+      --line: #262626;
+      --line-soft: #1e1e1e;
+      --ink: #ededed;
+      --ink-soft: #8f8f8f;
+      --ink-dim: #5f5f5f;
+      --brand: #95ff77;
+      --pink: #ff5c8a;
+      --amber: #ffcf5c;
+      --cyan: #5ce1ff;
+      --accent: #1b02a4;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.6;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+
+    .orbs { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .45; }
+    .orb.a { width: 40vw; height: 40vw; background: var(--accent); top: -16vw; left: -8vw; animation: drift 26s ease-in-out infinite; }
+    .orb.b { width: 28vw; height: 28vw; background: rgba(149, 255, 119, .14); top: 48vh; right: -10vw; animation: drift 32s ease-in-out infinite reverse; }
+    @keyframes drift { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(2vw, 3vh, 0) scale(1.07); } }
+
+    .wrap { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+    /* nav */
+    header.top { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(12px); background: rgba(10, 10, 10, .78); border-bottom: 1px solid var(--line-soft); }
+    .nav { max-width: 880px; margin: 0 auto; padding: 13px 20px; display: flex; align-items: center; gap: 14px; }
+    .logo { font-family: var(--mono); font-weight: 700; font-size: 14px; color: var(--brand); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    .logo .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 12px var(--brand); animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+    .nav .spacer { flex: 1; }
+    .nav a.link { font-size: 13px; color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid transparent; padding: 6px 2px; }
+    .nav a.link:hover { color: var(--brand); border-bottom-color: var(--brand); }
+    .nav a.btn-mini { font-size: 12.5px; font-weight: 600; color: #08120a; background: var(--brand); border-radius: 8px; padding: 7px 12px; text-decoration: none; }
+    .nav a.btn-mini:hover { background: #a6ff8c; }
+
+    /* hero */
+    .hero { padding: 52px 0 28px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; margin-bottom: 18px; }
+    .badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); font-style: normal; }
+    h1 { font-family: "Sora", sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 46px); line-height: 1.06; letter-spacing: -.03em; margin: 0 0 14px; }
+    h1 em { color: var(--brand); font-style: normal; }
+    .lead { color: var(--ink-soft); font-size: 16px; max-width: 58ch; margin: 0; }
+    .lead b { color: var(--ink); font-weight: 600; }
+
+    /* pills de seção */
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 8px; }
+    .pill { font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; color: var(--ink-soft); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; transition: .15s; }
+    .pill:hover { color: var(--brand); border-color: var(--brand); }
+    .pill b { color: var(--brand); font-weight: 500; }
+
+    /* seções */
+    section { padding: 34px 0 10px; }
+    .sec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+    .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--brand); }
+    h2 { font-family: "Sora", sans-serif; font-weight: 700; font-size: clamp(21px, 3.6vw, 28px); letter-spacing: -.02em; margin: 0; }
+    .need { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; border: 1px solid; }
+    .need.req { color: var(--ink); border-color: var(--line); }
+    .need.opt { color: var(--ink-dim); border-color: var(--line-soft); }
+    .sub { color: var(--ink-soft); font-size: 14.5px; margin: 10px 0 18px; max-width: 62ch; }
+
+    /* passos */
+    .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+    .steps > li {
+      position: relative; padding: 16px 18px 16px 58px; margin-bottom: 10px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 13px;
+      transition: .18s;
+    }
+    .steps > li:hover { border-color: rgba(149, 255, 119, .32); transform: translateY(-1px); }
+    .steps > li::before {
+      counter-increment: s; content: counter(s);
+      position: absolute; left: 16px; top: 15px;
+      width: 28px; height: 28px; border-radius: 9px;
+      display: grid; place-items: center;
+      font-family: var(--mono); font-size: 12.5px; font-weight: 700;
+      color: var(--brand); background: rgba(149, 255, 119, .08);
+      border: 1px solid rgba(149, 255, 119, .22);
+    }
+    .steps .t { font-weight: 600; font-size: 14.5px; margin: 0 0 5px; display: block; }
+    .steps p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+    .steps p + p { margin-top: 7px; }
+    .steps b { color: var(--ink); font-weight: 600; }
+
+    code {
+      font-family: var(--mono); font-size: 12.5px; color: var(--ink);
+      background: #0d0d0d; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px;
+    }
+
+    kbd { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--ink); background: #0d0d0d; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; }
+
+    /* bloco de comando */
+    .cmd { display: flex; align-items: center; gap: 10px; background: #070707; border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; font-family: var(--mono); font-size: 12.5px; margin-top: 10px; overflow: hidden; }
+    .cmd .p { color: var(--brand); user-select: none; flex: 0 0 auto; }
+    .cmd code { background: transparent; border: 0; padding: 0; white-space: pre; flex: 1 1 auto; min-width: 0; overflow-x: auto; }
+    .copy { margin-left: auto; flex: 0 0 auto; font-family: "Inter", sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; cursor: pointer; transition: .15s; }
+    .copy:hover { color: var(--brand); border-color: var(--brand); }
+    .copy.ok { color: var(--brand); border-color: var(--brand); }
+
+    /* avisos */
+    .note { display: flex; gap: 11px; border-radius: 11px; padding: 13px 15px; margin-top: 12px; font-size: 13px; border: 1px solid; }
+    .note .ic { flex: 0 0 auto; }
+    .note.info { border-color: rgba(92, 225, 255, .3); background: rgba(92, 225, 255, .05); color: #b9e9f5; }
+    .note.warn { border-color: rgba(255, 207, 92, .32); background: rgba(255, 207, 92, .05); color: #f0dfb0; }
+    .note.bad { border-color: rgba(255, 92, 138, .3); background: rgba(255, 92, 138, .05); color: #f5bccb; }
+    .note a { color: inherit; }
+
+    /* mapa final */
+    .final { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin: 18px 0 0; }
+    .final h3 { font-family: "Sora", sans-serif; font-size: 16px; margin: 0 0 12px; }
+    .final ul { margin: 0; padding-left: 18px; color: var(--ink-soft); font-size: 13.5px; }
+    .final li { margin-bottom: 7px; }
+    .final b { color: var(--ink); }
+
+    footer.bot { border-top: 1px solid var(--line-soft); margin-top: 40px; padding: 24px 0 46px; font-size: 12.5px; color: var(--ink-dim); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+    footer.bot a { color: var(--ink-soft); text-decoration: none; }
+    footer.bot a:hover { color: var(--brand); }
+
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 620px) {
+      .steps > li { padding: 14px 15px 14px 51px; }
+      .steps > li::before { left: 13px; width: 25px; height: 25px; }
+      .nav a.link { display: none; }
+      footer.bot { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="orbs" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div></div>
+
+  <header class="top">
+    <nav class="nav">
+      <a class="logo" href="/crate-rat"><span class="dot"></span>crate-rat</a>
+      <span class="spacer"></span>
+      <a class="link" href="/crate-rat">a página</a>
+      <a class="link" href="#spotify">spotify</a>
+      <a class="link" href="#tidal">tidal</a>
+      <a class="link" href="#soundcloud">soundcloud</a>
+      <a class="btn-mini" href="https://github.com/anabastos/crate-rat" target="_blank" rel="noopener">github →</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom:10px">
+      <div class="badge"><i></i> setup · uma vez só</div>
+      <h1>Deixar o <em>crate-rat</em> pronto</h1>
+      <p class="lead">
+        Três serviços, três níveis de trabalho: <b>SoundCloud não pede nada</b>, o
+        <b>Spotify pede um app seu</b>, e o <b>Tidal pede app + login</b> (dois passos separados, é
+        onde quase todo mundo trava).
+      </p>
+      <div class="pills">
+        <a class="pill" href="#antes"><b>0</b> antes de tudo</a>
+        <a class="pill" href="#spotify"><b>1</b> spotify</a>
+        <a class="pill" href="#tidal"><b>2</b> tidal</a>
+        <a class="pill" href="#soundcloud"><b>3</b> soundcloud</a>
+        <a class="pill" href="#extras"><b>4</b> extras</a>
+      </div>
+    </section>
+
+    <!-- 0 -->
+    <section id="antes" class="reveal">
+      <div class="sec-head"><span class="kicker">00</span><h2>Antes de tudo</h2></div>
+      <p class="sub">O crate-rat roda local: nada de conta no nosso servidor. Só precisa de Rust e, opcionalmente, o binário do Tidal.</p>
+      <ol class="steps">
+        <li>
+          <span class="t">Toolchain Rust</span>
+          <p>Se você nunca compilou nada em Rust, instale o toolchain e depois <code>cargo run</code> na pasta do repo.</p>
+          <div class="cmd"><span class="p">$</span><code id="c1">curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh</code><button class="copy" data-copy="c1">copiar</button></div>
+        </li>
+        <li>
+          <span class="t">Crates e pastas</span>
+          <p>O app não cria biblioteca do nada: ele lê <b>pastas</b>. Uma pasta = um crate; cada subpasta dentro = uma playlist.</p>
+        </li>
+        <li>
+          <span class="t">Opcional: <code>tidal-dl-ng</code></span>
+          <p>Só é necessário se você for <b>baixar</b> do Tidal. A instalação está no <a href="/tidal" style="color:var(--brand)">tidal-rat</a> — um comando.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 1 SPOTIFY -->
+    <section id="spotify" class="reveal">
+      <div class="sec-head"><span class="kicker">01</span><h2>Spotify</h2><span class="need req">app próprio</span></div>
+      <p class="sub">O crate-rat importa <b>metadata</b> (título, artista, álbum, duração) — não baixa áudio do Spotify. Precisa de um app seu porque a API exige Client ID.</p>
+      <ol class="steps">
+        <li>
+          <span class="t">Crie o app</span>
+          <p>Entra em <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener" style="color:var(--brand)">developer.spotify.com/dashboard</a> → <b>Create app</b>. Nome e descrição são livres.</p>
+        </li>
+        <li>
+          <span class="t">Redirect URI EXATO</span>
+          <p>Em <b>Redirect URIs</b> cole <code>http://127.0.0.1:8888/callback</code>. Não troque o <code>127.0.0.1</code> por <code>localhost</code> e não mude a porta — é o endereço que o app abre pra capturar o login.</p>
+        </li>
+        <li>
+          <span class="t">Marque a Web API</span>
+          <p>Na mesma tela, marque <b>Web API</b> (na versão nova aparece como “Web API / Web Playback”). Salve.</p>
+        </li>
+        <li>
+          <span class="t">Copie o Client ID</span>
+          <p>Sem <b>Client Secret</b>: o crate-rat usa PKCE. Abra <kbd>s</kbd> no app, selecione o campo do Spotify Client ID e cole com <kbd>Enter</kbd>/<kbd>e</kbd>.</p>
+        </li>
+        <li>
+          <span class="t">Logue</span>
+          <p><kbd>s</kbd> → <kbd>l</kbd>: abre o browser pra autorizar. <kbd>L</kbd> desconecta.</p>
+        </li>
+      </ol>
+      <div class="note warn">
+        <span class="ic">⚠</span>
+        <span><b>Playlist privada</b>: a API do Spotify exige que a conta <i>dona do app</i> tenha <b>Premium</b> ativo e esteja em <b>User Management</b> do app (enquanto ele está em Development Mode). Isso é regra do Spotify, não do crate-rat — playlist pública importa sem isso.</span>
+      </div>
+    </section>
+
+    <!-- 2 TIDAL -->
+    <section id="tidal" class="reveal">
+      <div class="sec-head"><span class="kicker">02</span><h2>Tidal</h2><span class="need req">app + login</span></div>
+      <p class="sub">São <b>duas credenciais diferentes</b> — e é aqui que a maioria acha que quebrou. O app (Client ID/Secret) só <b>busca</b> no catálogo; quem <b>baixa</b> é o <code>tidal-dl-ng</code>, com a sua conta.</p>
+      <ol class="steps">
+        <li>
+          <span class="t">App pra busca (Client ID + Secret)</span>
+          <p>Crie um app em <a href="https://developer.tidal.com" target="_blank" rel="noopener" style="color:var(--brand)">developer.tidal.com</a> e copie <b>Client ID</b> e <b>Client Secret</b>. No crate-rat: <kbd>s</kbd> → preenche os dois campos.</p>
+          <p>Isso usa o fluxo <i>app-only</i> (Client Credentials): <b>não pede login de usuário</b> e serve só pra saber se a faixa existe no Tidal.</p>
+        </li>
+        <li>
+          <span class="t">Instalar o downloader</span>
+          <p>O binário <code>tidal-dl-ng</code> tem que estar no PATH:</p>
+          <div class="cmd"><span class="p">$</span><code id="c2">uv tool install "git+https://github.com/anabastos/tidal-rat"</code><button class="copy" data-copy="c2">copiar</button></div>
+          <p>Sem <code>uv</code>? O <a href="/tidal" style="color:var(--brand)">/tidal</a> tem o one-liner que aceita <code>pipx</code> também.</p>
+        </li>
+        <li>
+          <span class="t">Logar no Tidal (device code)</span>
+          <p>Rode <code>tdn</code> num terminal. Ele imprime um <code>https://link.tidal.com/…</code> válido por <b>~5 minutos</b> — abre e autoriza com a conta que tem assinatura. O token fica salvo; não pede de novo.</p>
+        </li>
+        <li>
+          <span class="t">Baixar</span>
+          <p>No crate-rat, playlist ligada ao Tidal + <kbd>D</kbd>. O app aplica os três <code>cfg</code> (pasta destino, formato do nome, sem extrair FLAC) e chama <code>dl</code>.</p>
+        </li>
+      </ol>
+      <div class="note info">
+        <span class="ic">ℹ</span>
+        <span><b>Duas contas de teste:</b> o app Tidal (busca) pode ser de qualquer conta developer; o login do <code>tidal-dl-ng</code> é o da conta com assinatura. Não precisam ser a mesma pessoa.</span>
+      </div>
+      <div class="note bad">
+        <span class="ic">✕</span>
+        <span><b>“could not run tidal-dl-ng”:</b> o binário não está no PATH. Rode o passo 2 e abra um terminal novo. <b>“link.tidal.com…” expirou:</b> rode <code>tdn</code> de novo e autorize em menos de 5 min.</span>
+      </div>
+    </section>
+
+    <!-- 3 SOUNDCLOUD -->
+    <section id="soundcloud" class="reveal">
+      <div class="sec-head"><span class="kicker">03</span><h2>SoundCloud</h2><span class="need opt">nada a fazer</span></div>
+      <p class="sub">O único que funciona sem nenhuma credencial: sem login, sem app, sem token.</p>
+      <ol class="steps">
+        <li>
+          <span class="t">Playlist pública</span>
+          <p>No crate-rat: <kbd>i</kbd> → cola o link de uma playlist <b>pública</b> do SoundCloud. Playlist privada não funciona.</p>
+        </li>
+        <li>
+          <span class="t">Baixar</span>
+          <p><kbd>D</kbd> na playlist. Ele puxa o áudio direto (ou HLS não criptografado) — é download de verdade, não metadata.</p>
+        </li>
+      </ol>
+      <div class="note warn">
+        <span class="ic">⚠</span>
+        <span><b>Faixas exclusivas Go+</b> são puladas: elas entram na lista (com ☁) mas não têm áudio acessível. Se a playlist tem 40 faixas e baixaram 32, provavelmente são as 8 de Go+.</span>
+      </div>
+    </section>
+
+    <!-- 4 EXTRAS -->
+    <section id="extras" class="reveal">
+      <div class="sec-head"><span class="kicker">04</span><h2>Extras que valem a pena</h2><span class="need opt">opcional</span></div>
+      <p class="sub">Nada disso é obrigatório, mas muda a experiência em biblioteca grande.</p>
+      <ol class="steps">
+        <li>
+          <span class="t">Last.fm API key → tags densas</span>
+          <p>Sem key, o app usa <b>MusicBrainz</b> (grátis, 1 req/s — biblioteca grande demora e retoma no próximo launch). Com key do <a href="https://www.last.fm/api/account/create" target="_blank" rel="noopener" style="color:var(--brand)">last.fm/api</a>, os gêneros ficam bem mais específicos. Campo em <kbd>s</kbd>.</p>
+        </li>
+        <li>
+          <span class="t">Backup na nuvem das tags</span>
+          <p>Em <kbd>s</kbd>, escolha uma pasta que um cliente de nuvem sincroniza. <kbd>b</kbd> grava backup agora, <kbd>B</kbd> restaura. Também grava sozinho ao salvar e ao sair.</p>
+        </li>
+        <li>
+          <span class="t">rekordbox 6/7 → crate REKORD</span>
+          <p>Se o rekordbox está instalado, aparece um crate laranja lendo o <code>master.db</code> direto — sem copiar arquivo. <kbd>r</kbd> relê o que mudou; <kbd>c</kbd> troca o caminho do <code>master.db</code>.</p>
+        </li>
+      </ol>
+
+      <div class="final">
+        <h3>Resumo em uma linha por serviço</h3>
+        <ul>
+          <li><b>SoundCloud:</b> cola link público → <kbd>D</kbd>. Zero setup.</li>
+          <li><b>Spotify:</b> app no dashboard + <code>http://127.0.0.1:8888/callback</code> → Client ID em <kbd>s</kbd> → <kbd>l</kbd>.</li>
+          <li><b>Tidal:</b> app em developer.tidal.com (busca) <b>+</b> <code>tidal-dl-ng</code> logado (download) <b>+</b> assinatura ativa.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="bot wrap" style="padding-left:0;padding-right:0">
+      <span>crate-rat · setup · uma vez por máquina</span>
+      <span><a href="/crate-rat">← página do crate-rat</a> · <a href="/tidal">tidal-rat</a> · <a href="https://github.com/anabastos/crate-rat" target="_blank" rel="noopener">github</a></span>
+    </footer>
+  </main>
+
+  <script>
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+    document.querySelectorAll(".copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var el = document.getElementById(btn.dataset.copy);
+        var text = el ? el.textContent : "";
+        var done = function () {
+          var old = btn.textContent; btn.textContent = "copiado"; btn.classList.add("ok");
+          setTimeout(function () { btn.textContent = old; btn.classList.remove("ok"); }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
+        else {
+          var r = document.createRange(); r.selectNodeContents(el);
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+          try { document.execCommand("copy"); } catch (e) { }
+          done();
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
