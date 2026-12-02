@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentorias e Aulas · Ana Bastos | Portello Labs</title>
+  <meta name="description" content="Mentorias e aulas personalizadas de Computação e Matemática com Ana Luiza Portello Bastos — remoto ou presencial no Centro de SP. Primeira conversa gratuita." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #161616;
+      --card-2: #1c1c1c;
+      --line: #2a2a2a;
+      --ink: #ededed;
+      --ink-soft: #8f8f8f;
+      --ink-dim: #5f5f5f;
+      --brand: #95ff77;
+      --accent: #1b02a4;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: radial-gradient(circle at 8% -10%, var(--accent) 0%, var(--bg) 40%), var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    a { color: var(--brand); }
+
+    /* nav */
+    header.top { border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); background: rgba(10, 10, 10, .8); }
+    .nav { max-width: 960px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 14px; font-size: 13.5px; }
+    .nav a { color: var(--ink-soft); text-decoration: none; }
+    .nav a:hover { color: var(--brand); }
+    .nav .brand { color: var(--ink); font-weight: 600; }
+    .nav .spacer { flex: 1; }
+
+    /* hero */
+    .hero { padding: 56px 0 30px; }
+    .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--brand); margin: 0 0 12px; }
+
+    h1 { font-family: "Sora", sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 46px); line-height: 1.06; letter-spacing: -.03em; margin: 0 0 16px; }
+    h1 em { color: var(--brand); font-style: normal; }
+    .lead { color: var(--ink-soft); font-size: 16px; max-width: 62ch; margin: 0 0 26px; }
+    .lead b { color: var(--ink); font-weight: 600; }
+
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; text-decoration: none; border-radius: 11px; padding: 12px 18px; border: 1px solid var(--line); color: var(--ink); transition: .16s; }
+    .btn:hover { border-color: var(--brand); color: var(--brand); }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: #08120a; }
+    .btn.primary:hover { background: #a6ff8c; color: #08120a; }
+
+    .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 22px; font-size: 12.5px; color: var(--ink-dim); }
+    .meta span::before { content: "· "; color: var(--brand); }
+
+    /* sections */
+    section { padding: 42px 0; }
+    h2 { font-family: "Sora", sans-serif; font-size: clamp(21px, 3.6vw, 28px); letter-spacing: -.02em; margin: 0 0 8px; }
+    .sub { color: var(--ink-soft); font-size: 14.5px; max-width: 66ch; margin: 0 0 22px; }
+
+    /* bio */
+    .bio { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; align-items: start; }
+    .bio p { color: var(--ink-soft); margin: 0 0 12px; font-size: 14.5px; }
+    .bio p strong { color: var(--ink); }
+    .facts { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+    .facts div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .facts div:last-child { border-bottom: 0; }
+    .facts b { color: var(--ink); font-weight: 600; }
+    .facts span { color: var(--ink-soft); text-align: right; }
+
+    /* planos */
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .plan { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+    .plan h3 { font-family: "Sora", sans-serif; font-size: 19px; margin: 0 0 2px; }
+    .plan .kind { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+    .plan ul { list-style: none; padding: 0; margin: 14px 0 16px; }
+    .plan li { position: relative; padding-left: 18px; margin: 6px 0; font-size: 13.5px; color: var(--ink-soft); }
+    .plan li::before { content: "—"; position: absolute; left: 0; color: var(--brand); }
+    .plan li b { color: var(--ink); }
+
+    .prices { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 6px; }
+    .price { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; color: var(--ink-soft); }
+    .price b { color: var(--ink); font-family: var(--mono); font-size: 13px; }
+    .price.hi b { color: var(--brand); }
+
+    /* como funciona */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; counter-reset: s; }
+    .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; position: relative; }
+    .step::before { counter-increment: s; content: "0" counter(s); font-family: var(--mono); font-size: 11px; color: var(--brand); letter-spacing: .12em; }
+    .step h4 { margin: 6px 0 4px; font-size: 14.5px; }
+    .step p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+
+    /* contato */
+    .contact { background: linear-gradient(180deg, var(--card), #101010); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+    .contact h2 { margin-bottom: 6px; }
+    .contact p { color: var(--ink-soft); margin: 0 0 18px; font-size: 14.5px; }
+    .contact .row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    code { font-family: var(--mono); font-size: 12.5px; background: #101010; border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; }
+
+    footer.bot { border-top: 1px solid var(--line); margin-top: 30px; padding: 22px 0 40px; font-size: 12.5px; color: var(--ink-dim); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+    footer.bot a { color: var(--ink-soft); text-decoration: none; }
+    footer.bot a:hover { color: var(--brand); }
+
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 780px) {
+      .bio { grid-template-columns: 1fr; }
+      .nav a.hide-m { display: none; }
+      .cta .btn { width: 100%; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <nav class="nav">
+      <a class="brand" href="https://portellolabs.co/">Portello Labs</a>
+      <span class="spacer"></span>
+      <a class="hide-m" href="#planos">planos</a>
+      <a class="hide-m" href="#como">como funciona</a>
+      <a href="https://calendly.com/anabastos/aula" target="_blank" rel="noopener">agendar →</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">mentorias · aulas · portello labs</p>
+      <h1>Aprender Computação e Matemática <em>do seu jeito</em></h1>
+      <p class="lead">
+        Aulas e mentorias personalizadas com <b>Ana Luiza Portello Bastos</b> — para quem está começando,
+        para quem está travado num curso técnico ou faculdade, e para quem quer finalmente entender
+        aquele conteúdo. Primeira conversa é gratuita.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="https://calendly.com/anabastos/aula" target="_blank" rel="noopener">agendar aula →</a>
+        <a class="btn" href="https://wa.me/5511986993010" target="_blank" rel="noopener">falar no whatsapp</a>
+      </div>
+      <div class="meta">
+        <span>Google Meet, Discord ou presencial no Centro de SP</span>
+        <span>PIX ou cartão em até 12x</span>
+        <span>nota fiscal</span>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="bio">
+        <div>
+          <p>
+            Sou <strong>Ana Luiza Portello Bastos</strong>, graduada em Ciência da Computação pela PUC-SP e
+            pós-graduanda em Docência no Ensino Superior. São mais de <strong>10 anos</strong> como desenvolvedora
+            de software em grandes empresas, passando por várias linguagens de programação.
+          </p>
+          <p>
+            Já palestrei em <strong>mais de 30 meetups e conferências</strong> de tecnologia e sempre estive
+            envolvida com aprendizado gratuito, grupos de estudo e mentorias. Hoje ofereço mentorias e aulas
+            de <strong>Computação e Matemática</strong> para pessoas de todas as idades e níveis.
+          </p>
+          <p>
+            A ideia é montar um plano de estudos que faça sentido pra você — com prática, organização e
+            clareza, sem enrolação.
+          </p>
+        </div>
+        <div class="facts">
+          <div><b>Formação</b><span>Ciência da Computação, PUC-SP</span></div>
+          <div><b>Pós</b><span>Docência no Ensino Superior</span></div>
+          <div><b>Experiência</b><span>10+ anos em desenvolvimento</span></div>
+          <div><b>Palestras</b><span>30+ meetups e conferências</span></div>
+          <div><b>Formato</b><span>remoto ou presencial (Centro SP)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planos" class="reveal">
+      <h2>Dois caminhos, mesma atenção</h2>
+      <p class="sub">Você pode começar por uma aula avulsa ou já montar um pacote com cronograma. Os dois formatos incluem material de apoio e exercícios.</p>
+
+      <div class="plans">
+        <article class="plan">
+          <span class="kind">computação</span>
+          <h3>Mentorias de Computação</h3>
+          <ul>
+            <li><b>Linguagens:</b> JavaScript, Python, Elixir, PHP, C</li>
+            <li><b>APIs</b> (REST e GraphQL) e bibliotecas modernas</li>
+            <li><b>Bancos de dados</b> SQL e NoSQL</li>
+            <li><b>HTML/CSS</b></li>
+            <li>Reforço para cursos técnicos e faculdades de Computação/Sistemas</li>
+            <li><b>Formato:</b> cronograma adaptável com projetos práticos, repositório no GitHub e exercícios</li>
+            <li>Apoio na configuração do ambiente local ou uso de compiladores online</li>
+            <li>Boards online e ferramentas de organização</li>
+            <li>Suporte com <b>GitHub e LinkedIn</b> para fortalecer seu perfil</li>
+          </ul>
+          <div class="prices">
+            <div class="price"><span>aula avulsa (1h)</span><b>R$ 80</b></div>
+            <div class="price"><span>pacote 5h</span><b>R$ 375</b></div>
+            <div class="price hi"><span>pacote 10h</span><b>R$ 700</b></div>
+          </div>
+        </article>
+
+        <article class="plan">
+          <span class="kind">matemática</span>
+          <h3>Mentorias de Matemática</h3>
+          <ul>
+            <li><b>Ensino Médio:</b> Álgebra, Geometria Analítica, Lógica</li>
+            <li><b>Universidade:</b> Matemática Discreta, Cálculo</li>
+            <li>Resolução de exercícios com explicações visuais</li>
+            <li>Conteúdo novo ou dúvidas sobre livros e apostilas</li>
+            <li>Acompanhamento em listas, tarefas de casa e provas</li>
+            <li>Khan Academy como reforço opcional</li>
+            <li>Passo a passo em board online — ou papel e caneta compartilhados por câmera</li>
+          </ul>
+          <div class="prices">
+            <div class="price"><span>aula avulsa (1h)</span><b>R$ 50</b></div>
+            <div class="price"><span>pacote 5h</span><b>R$ 225</b></div>
+            <div class="price hi"><span>pacote 10h</span><b>R$ 450</b></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="como" class="reveal">
+      <h2>Como funciona</h2>
+      <p class="sub">Nada de contrato longo antes de você saber se faz sentido.</p>
+      <div class="steps">
+        <div class="step"><h4>Conversa gratuita</h4><p>Primeiro contato pra entender objetivo, nível e prazo. Sem compromisso.</p></div>
+        <div class="step"><h4>Plano de estudos</h4><p>Monto cronograma com o que importa: prática, projetos e revisão.</p></div>
+        <div class="step"><h4>Aulas</h4><p>Google Meet, Discord ou presencial no Centro de SP — horários flexíveis.</p></div>
+        <div class="step"><h4>Pagamento</h4><p>PIX ou cartão em até 12x, com nota fiscal.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="contact">
+        <h2>Bora começar?</h2>
+        <p>Agenda aberta — escolhe o horário que funciona pra você e a gente se fala.</p>
+        <div class="row">
+          <a class="btn primary" href="https://calendly.com/anabastos/aula" target="_blank" rel="noopener">agendar pelo Calendly →</a>
+          <a class="btn" href="https://wa.me/5511986993010" target="_blank" rel="noopener">WhatsApp: 11 98699-3010</a>
+          <a class="btn" href="mailto:hello@anabastos.me">hello@anabastos.me</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bot">
+      <span>Mentorias e aulas · Ana Luiza Portello Bastos · Portello Labs</span>
+      <span><a href="https://portellolabs.co/">portellolabs.co</a> · <a href="https://anabastos.me">anabastos.me</a></span>
+    </footer>
+  </main>
+
+  <script>
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  </script>
+</body>
+
+</html>
