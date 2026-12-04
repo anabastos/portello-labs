@@ -211,6 +211,26 @@
       </p>
     </div>
 
+    <h2>Baixar pela web</h2>
+    <div class="card">
+      <p class="alt" style="margin-top:0">
+        Se não quiser instalar nada: cola o link do Tidal (faixa, playlist, álbum ou vídeo) na
+        interface web, o download roda no servidor e ela entrega o arquivo pronto.
+      </p>
+      <div class="cmd">
+        <span class="prompt">código</span>
+        <code id="c3">rambda</code>
+        <button class="copy" data-copy="c3">copiar</button>
+      </div>
+      <p class="alt">
+        Acesso por esse código único. Precisa de assinatura Tidal ativa; se pedir login, a própria
+        página mostra o link <code>link.tidal.com/…</code> pra autorizar.
+      </p>
+      <div class="links" style="margin-top:14px">
+        <a class="btn primary" href="https://app.portellolabs.co/tidal-rat/">abrir a interface →</a>
+      </div>
+    </div>
+
     <h2>Primeiro uso</h2>
     <div class="card">
       <ol>
@@ -220,13 +240,10 @@
       </ol>
     </div>
 
-    <h2>Pra que serve aqui</h2>
+    <h2>No crate-rat</h2>
     <div class="card">
       <p class="alt" style="margin-top:0">
-        É o binário que o <a href="/crate-rat" style="color:var(--brand)">crate-rat</a>
-        chama quando você aperta <code>D</code> numa playlist ligada ao Tidal. Os três
-        <code>cfg</code> que ele aplica (<code>download_base_path</code>, <code>format_track</code>,
-        <code>extract_flac</code>) são os mesmos documentados no repo.
+        O <a href="/crate-rat" style="color:var(--brand)">crate-rat</a> usa ele pra baixar músicas do Tidal.
       </p>
     </div>
 
