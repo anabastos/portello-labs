@@ -133,6 +133,10 @@
     h1 { font-size: 25px; line-height: 1.2; margin: 20px 0 4px; letter-spacing: -.01em; font-weight: 700; }
     h1 .dash { color: var(--ink-3); }
     h1 em { color: var(--neon); font-style: normal; }
+    /* título de seção: era h1 (6 h1 na página); vira h2 e mantém o mesmo desenho */
+    h2.section-title { font-size: 25px; line-height: 1.2; margin: 20px 0 4px; letter-spacing: -.01em; font-weight: 700; }
+    h2.section-title::before { content: none; }
+    h2.section-title em { color: var(--neon); font-style: normal; }
     .kicker { color: var(--ink-3); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; margin: 18px 0 4px; }
     h2 { font-size: 15px; margin: 22px 0 6px; font-weight: 700; }
     h2::before { content: "## "; color: var(--neon); }
@@ -219,7 +223,7 @@
       .list { max-height: 168px; }
       .side-foot { display: none; }
       .view { padding: 0 14px 22px; }
-      h1 { font-size: 20px; }
+      h1, h2.section-title { font-size: 20px; }
       .status { gap: 10px; }
       .status .keys span:nth-child(n+4) { display: none; }
     }
@@ -235,6 +239,39 @@
       .panel.on { animation: none; }
     }
   </style>
+<!-- SEO: canonical, preview social e dados estruturados -->
+  <link rel="canonical" href="https://portellolabs.co/crate-rat/" />
+
+  <meta property="og:type" content="website" />
+
+  <meta property="og:site_name" content="Portello Labs" />
+
+  <meta property="og:locale" content="pt_BR" />
+
+  <meta property="og:title" content="crate-rat · gerenciador de crates para DJs" />
+
+  <meta property="og:description" content="crate-rat: app de terminal em Rust para manter o mesmo crate de DJ espelhado em vários discos, tocar as faixas e importar do Spotify, SoundCloud e Tidal." />
+
+  <meta property="og:url" content="https://portellolabs.co/crate-rat/" />
+
+  <meta property="og:image" content="https://portellolabs.co/og.png" />
+
+  <meta property="og:image:width" content="1200" />
+
+  <meta property="og:image:height" content="630" />
+
+  <meta property="og:image:alt" content="Portello Labs — software sob medida, automação e IA" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <meta name="twitter:title" content="crate-rat · gerenciador de crates para DJs" />
+
+  <meta name="twitter:description" content="crate-rat: app de terminal em Rust para manter o mesmo crate de DJ espelhado em vários discos, tocar as faixas e importar do Spotify, SoundCloud e Tidal." />
+
+  <meta name="twitter:image" content="https://portellolabs.co/og.png" />
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "crate-rat", "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Gerenciador de crates para DJs", "operatingSystem": "Linux, macOS, Windows", "url": "https://portellolabs.co/crate-rat/", "downloadUrl": "https://github.com/anabastos/crate-rat", "softwareVersion": "1.x", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "author": {"@type": "Person", "name": "Ana Bastos"}, "description": "App de terminal em Rust para manter o mesmo crate de DJ espelhado em vários discos, tocar as faixas e importar tags."}
+  </script>
 </head>
 
 <body>
@@ -313,7 +350,7 @@
 
         <section class="panel" id="p-conceito">
           <div class="kicker">o conceito</div>
-          <h1>Três ideias, <em>nada mais</em></h1>
+          <h2 class="section-title">Três ideias, <em>nada mais</em></h2>
           <p class="lead">Sem banco escondido, sem biblioteca na nuvem. Tudo vem do que está no disco.</p>
 
           <div class="grid2">
@@ -332,7 +369,7 @@
 
         <section class="panel" id="p-faz">
           <div class="kicker">o que faz</div>
-          <h1>Feito pra quem <em>carrega</em> crate</h1>
+          <h2 class="section-title">Feito pra quem <em>carrega</em> crate</h2>
 
           <h2>tocar e navegar</h2>
           <ul>
@@ -359,7 +396,7 @@
 
         <section class="panel" id="p-teclas">
           <div class="kicker">teclas</div>
-          <h1>Sem mouse, <em>sem menu</em></h1>
+          <h2 class="section-title">Sem mouse, <em>sem menu</em></h2>
           <table>
             <tr><td><kbd>j</kbd> <kbd>k</kbd></td><td>navega entre playlists</td></tr>
             <tr><td><kbd>Tab</kbd></td><td>troca de crate</td></tr>
@@ -378,7 +415,7 @@
 
         <section class="panel" id="p-setup">
           <div class="kicker">setup</div>
-          <h1>Ligar nos <em>serviços</em></h1>
+          <h2 class="section-title">Ligar nos <em>serviços</em></h2>
           <p class="lead">Três níveis de trabalho: SoundCloud não pede nada, Spotify pede app próprio, Tidal pede app <b>e</b> login.</p>
 
           <table>
@@ -396,7 +433,7 @@
 
         <section class="panel" id="p-rodar">
           <div class="kicker">rodar</div>
-          <h1>Clone e <em>rode</em></h1>
+          <h2 class="section-title">Clone e <em>rode</em></h2>
           <div class="cmd"><span class="p">$</span><code id="c2">git clone https://github.com/anabastos/crate-rat</code><button class="copy" data-copy="c2">copiar</button></div>
           <div class="cmd"><span class="p">$</span><code id="c3">cd crate-rat && cargo run</code><button class="copy" data-copy="c3">copiar</button></div>
 
