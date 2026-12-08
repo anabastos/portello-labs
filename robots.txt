@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /after/
+
+Sitemap: https://portellolabs.co/sitemap.xml
