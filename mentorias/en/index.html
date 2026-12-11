@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentoring and Classes · Ana Bastos | Portello Labs</title>
+  <meta name="description" content="Personalized Computer Science and Math mentoring and classes with Ana Luiza Portello Bastos — online or in person in downtown São Paulo. The first conversation is free." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #161616;
+      --card-2: #1c1c1c;
+      --line: #2a2a2a;
+      --ink: #ededed;
+      --ink-soft: #8f8f8f;
+      --ink-dim: #5f5f5f;
+      --brand: #95ff77;
+      --accent: #1b02a4;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: radial-gradient(circle at 8% -10%, var(--accent) 0%, var(--bg) 40%), var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    a { color: var(--brand); }
+
+    /* nav */
+    header.top { border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); background: rgba(10, 10, 10, .8); }
+    .nav { max-width: 960px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 14px; font-size: 13.5px; }
+    .nav a { color: var(--ink-soft); text-decoration: none; }
+    .nav a:hover { color: var(--brand); }
+    .nav .brand { color: var(--ink); font-weight: 600; }
+    .nav .spacer { flex: 1; }
+
+    /* hero */
+    .hero { padding: 56px 0 30px; }
+    .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--brand); margin: 0 0 12px; }
+
+    h1 { font-family: "Sora", sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 46px); line-height: 1.06; letter-spacing: -.03em; margin: 0 0 16px; }
+    h1 em { color: var(--brand); font-style: normal; }
+    .lead { color: var(--ink-soft); font-size: 16px; max-width: 62ch; margin: 0 0 26px; }
+    .lead b { color: var(--ink); font-weight: 600; }
+
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; text-decoration: none; border-radius: 11px; padding: 12px 18px; border: 1px solid var(--line); color: var(--ink); transition: .16s; }
+    .btn:hover { border-color: var(--brand); color: var(--brand); }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: #08120a; }
+    .btn.primary:hover { background: #a6ff8c; color: #08120a; }
+
+    .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 22px; font-size: 12.5px; color: var(--ink-dim); }
+    .meta span::before { content: "· "; color: var(--brand); }
+
+    /* sections */
+    section { padding: 42px 0; }
+    h2 { font-family: "Sora", sans-serif; font-size: clamp(21px, 3.6vw, 28px); letter-spacing: -.02em; margin: 0 0 8px; }
+    .sub { color: var(--ink-soft); font-size: 14.5px; max-width: 66ch; margin: 0 0 22px; }
+
+    /* bio */
+    .bio { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; align-items: start; }
+    .bio p { color: var(--ink-soft); margin: 0 0 12px; font-size: 14.5px; }
+    .bio p strong { color: var(--ink); }
+    .facts { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+    .facts div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .facts div:last-child { border-bottom: 0; }
+    .facts b { color: var(--ink); font-weight: 600; }
+    .facts span { color: var(--ink-soft); text-align: right; }
+
+    /* planos */
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .plan { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+    .plan h3 { font-family: "Sora", sans-serif; font-size: 19px; margin: 0 0 2px; }
+    .plan .kind { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+    .plan ul { list-style: none; padding: 0; margin: 14px 0 16px; }
+    .plan li { position: relative; padding-left: 18px; margin: 6px 0; font-size: 13.5px; color: var(--ink-soft); }
+    .plan li::before { content: "—"; position: absolute; left: 0; color: var(--brand); }
+    .plan li b { color: var(--ink); }
+
+    .prices { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 6px; }
+    .price { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; color: var(--ink-soft); }
+    .price b { color: var(--ink); font-family: var(--mono); font-size: 13px; }
+    .price.hi b { color: var(--brand); }
+
+    /* como funciona */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; counter-reset: s; }
+    .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; position: relative; }
+    .step::before { counter-increment: s; content: "0" counter(s); font-family: var(--mono); font-size: 11px; color: var(--brand); letter-spacing: .12em; }
+    .step h4 { margin: 6px 0 4px; font-size: 14.5px; }
+    .step p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+
+    /* contato */
+    .contact { background: linear-gradient(180deg, var(--card), #101010); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+    .contact h2 { margin-bottom: 6px; }
+    .contact p { color: var(--ink-soft); margin: 0 0 18px; font-size: 14.5px; }
+    .contact .row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    code { font-family: var(--mono); font-size: 12.5px; background: #101010; border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; }
+
+    footer.bot { border-top: 1px solid var(--line); margin-top: 30px; padding: 22px 0 40px; font-size: 12.5px; color: var(--ink-dim); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+    footer.bot a { color: var(--ink-soft); text-decoration: none; }
+    footer.bot a:hover { color: var(--brand); }
+
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 780px) {
+      .bio { grid-template-columns: 1fr; }
+      .nav a.hide-m { display: none; }
+      .cta .btn { width: 100%; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+<!-- SEO: canonical, preview social e dados estruturados -->
+  <link rel="canonical" href="https://portellolabs.co/mentorias/en/" />
+
+  <meta property="og:type" content="website" />
+
+  <meta property="og:site_name" content="Portello Labs" />
+
+  <meta property="og:locale" content="en_US" />
+
+  <meta property="og:title" content="Mentoring and Classes · Ana Bastos | Portello Labs" />
+
+  <meta property="og:description" content="Personalized Computer Science and Math mentoring and classes with Ana Luiza Portello Bastos — online or in person in downtown São Paulo. The first conversation is free." />
+
+  <meta property="og:url" content="https://portellolabs.co/mentorias/en/" />
+
+  <meta property="og:image" content="https://portellolabs.co/og.png" />
+
+  <meta property="og:image:width" content="1200" />
+
+  <meta property="og:image:height" content="630" />
+
+  <meta property="og:image:alt" content="Portello Labs — custom software, automation and AI" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <meta name="twitter:title" content="Mentoring and Classes · Ana Bastos | Portello Labs" />
+
+  <meta name="twitter:description" content="Personalized Computer Science and Math mentoring and classes with Ana Luiza Portello Bastos — online or in person in downtown São Paulo. The first conversation is free." />
+
+  <meta name="twitter:image" content="https://portellolabs.co/og.png" />
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Service", "name": "Computer Science and Math mentoring and classes", "serviceType": "Aula particular de Computação e Matemática", "url": "https://portellolabs.co/mentorias/en/", "description": "One-on-one Computer Science and Math classes and mentoring — online or in person in São Paulo, for college, exams and personal projects.", "provider": {"@type": "Organization", "name": "Portello Labs", "url": "https://portellolabs.co/en/"}, "areaServed": [{"@type": "City", "name": "São Paulo"}, {"@type": "Country", "name": "Brazil"}], "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://portellolabs.co/mentorias/", "servicePhone": "+55-11-98699-3010"}}
+  </script>
+  <link rel="alternate" hreflang="pt-BR" href="https://portellolabs.co/mentorias/" />
+  <link rel="alternate" hreflang="en" href="https://portellolabs.co/mentorias/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://portellolabs.co/mentorias/" />
+</head>
+
+<body>
+  <header class="top">
+    <nav class="nav">
+      <a class="brand" href="https://portellolabs.co/en/">Portello Labs</a>
+      <span class="spacer"></span>
+      <a class="hide-m" href="#planos">plans</a>
+      <a class="hide-m" href="#como">how it works</a>
+      <a href="https://calendly.com/anabastos/aula" target="_blank" rel="noopener">book →</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">mentoring · classes · portello labs</p>
+      <h1>Learn Computer Science and Math <em>your way</em></h1>
+      <p class="lead">
+        Personalized classes and mentoring with <b>Ana Luiza Portello Bastos</b> — for beginners, for anyone stuck in a technical course or college, and for anyone who finally wants to understand that topic. The first conversation is free.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="https://calendly.com/anabastos/aula" target="_blank" rel="noopener">book a class →</a>
+        <a class="btn" href="https://wa.me/5511986993010" target="_blank" rel="noopener">chat on whatsapp</a>
+      </div>
+      <div class="meta">
+        <span>Google Meet, Discord or in person in downtown São Paulo</span>
+        <span>PIX or card in up to 12 installments</span>
+        <span>invoice</span>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="bio">
+        <div>
+          <p>
+            I'm <strong>Ana Luiza Portello Bastos</strong>, with a B.Sc. in Computer Science from PUC-SP and a graduate student in Higher Education Teaching. I've spent over <strong>10 years</strong> as a software developer at large companies, working across many programming languages.
+          </p>
+          <p>
+            I've spoken at <strong>more than 30 tech meetups and conferences</strong> and have always been involved in free learning, study groups and mentoring. Today I offer mentoring and classes in <strong>Computer Science and Math</strong> for people of all ages and levels.
+          </p>
+          <p>
+            The idea is to build a study plan that makes sense for you — with practice, structure and clarity, no fluff.
+          </p>
+        </div>
+        <div class="facts">
+          <div><b>Education</b><span>Computer Science, PUC-SP</span></div>
+          <div><b>Graduate</b><span>Higher Education Teaching</span></div>
+          <div><b>Experience</b><span>10+ years in development</span></div>
+          <div><b>Talks</b><span>30+ meetups and conferences</span></div>
+          <div><b>Format</b><span>online or in person (downtown São Paulo)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planos" class="reveal">
+      <h2>Two paths, same attention</h2>
+      <p class="sub">You can start with a single class or set up a package with a schedule. Both include study material and exercises.</p>
+
+      <div class="plans">
+        <article class="plan">
+          <span class="kind">computer science</span>
+          <h3>Computer Science mentoring</h3>
+          <ul>
+            <li><b>Languages:</b> JavaScript, Python, Elixir, PHP, C</li>
+            <li><b>APIs</b> (REST and GraphQL) and modern libraries</li>
+            <li><b>Databases</b> SQL and NoSQL</li>
+            <li><b>HTML/CSS</b></li>
+            <li>Tutoring for technical courses and Computer Science/Information Systems degrees</li>
+            <li><b>Format:</b> flexible schedule with hands-on projects, a GitHub repository and exercises</li>
+            <li>Help setting up your local environment or using online compilers</li>
+            <li>Online boards and organization tools</li>
+            <li>Support with <b>GitHub and LinkedIn</b> to strengthen your profile</li>
+          </ul>
+          <div class="prices">
+            <div class="price"><span>single class (1h)</span><b>R$ 80</b></div>
+            <div class="price"><span>5h package</span><b>R$ 375</b></div>
+            <div class="price hi"><span>10h package</span><b>R$ 700</b></div>
+          </div>
+        </article>
+
+        <article class="plan">
+          <span class="kind">math</span>
+          <h3>Math mentoring</h3>
+          <ul>
+            <li><b>High school:</b> Algebra, Analytic Geometry, Logic</li>
+            <li><b>University:</b> Discrete Math, Calculus</li>
+            <li>Exercise solving with visual explanations</li>
+            <li>New material or questions about books and handouts</li>
+            <li>Help with problem sets, homework and exams</li>
+            <li>Khan Academy as optional extra practice</li>
+            <li>Step by step on an online board — or pen and paper shared over camera</li>
+          </ul>
+          <div class="prices">
+            <div class="price"><span>single class (1h)</span><b>R$ 50</b></div>
+            <div class="price"><span>5h package</span><b>R$ 225</b></div>
+            <div class="price hi"><span>10h package</span><b>R$ 450</b></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="como" class="reveal">
+      <h2>How it works</h2>
+      <p class="sub">No long contract before you know it's a good fit.</p>
+      <div class="steps">
+        <div class="step"><h4>Free conversation</h4><p>A first chat to understand your goal, level and timeline. No commitment.</p></div>
+        <div class="step"><h4>Study plan</h4><p>I build a schedule around what matters: practice, projects and review.</p></div>
+        <div class="step"><h4>Classes</h4><p>Google Meet, Discord or in person in downtown São Paulo — flexible hours.</p></div>
+        <div class="step"><h4>Payment</h4><p>PIX or card in up to 12 installments, with an invoice.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="contact">
+        <h2>Shall we start?</h2>
+        <p>My calendar is open — pick a time that works for you and we'll talk.</p>
+        <div class="row">
+          <a class="btn primary" href="https://calendly.com/anabastos/aula" target="_blank" rel="noopener">book on Calendly →</a>
+          <a class="btn" href="https://wa.me/5511986993010" target="_blank" rel="noopener">WhatsApp: 11 98699-3010</a>
+          <a class="btn" href="mailto:hello@anabastos.me">hello@anabastos.me</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bot">
+      <span>Mentoring and classes · Ana Luiza Portello Bastos · Portello Labs</span>
+      <span><a href="https://portellolabs.co/en/">portellolabs.co</a> · <a href="https://anabastos.me">anabastos.me</a></span>
+    </footer>
+  </main>
+
+  <script>
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  </script>
+  <a class="lang-switch" href="/mentorias/" hreflang="pt-BR" lang="pt-BR" style="position:fixed;right:14px;bottom:14px;z-index:50;font:500 12px/1 JetBrains Mono,ui-monospace,monospace;padding:8px 11px;border:1px solid #2a2f33;border-radius:999px;background:#0d1012;color:#95ff77;text-decoration:none">PT</a>
+</body>
+
+</html>

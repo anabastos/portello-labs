@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>crate-rat · crate manager for DJs</title>
+  <meta name="description" content="crate-rat: a Rust terminal app that keeps the same DJ crate mirrored across several drives, plays the tracks and imports from Spotify, SoundCloud and Tidal." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080808;
+      --frame: #0c0c0c;
+      --line: #2a2a2a;
+      --line-2: #1c1c1c;
+      --ink: #e6e6e6;
+      --ink-2: #9a9a9a;
+      --ink-3: #616161;
+      --neon: #95ff77;
+      --pink: #ff5c8a;
+      --amber: #ffcf5c;
+      --cyan: #5ce1ff;
+      --sel: rgba(149, 255, 119, .12);
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding: 14px 14px 0;
+    }
+
+    a { color: var(--neon); text-decoration: none; border-bottom: 1px dotted rgba(149, 255, 119, .45); }
+    a:hover { border-bottom-style: solid; }
+
+    /* ------------------------------------------------------------- frame */
+    .frame {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--frame);
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .bar {
+      display: flex; align-items: center; gap: 10px;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--line);
+      background: #101010;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      white-space: nowrap; overflow: hidden;
+    }
+
+    .bar .brand { color: var(--neon); font-weight: 700; letter-spacing: .04em; }
+    .bar .brand b { color: var(--ink); font-weight: 500; }
+    .bar .dots { display: flex; gap: 5px; }
+    .bar .dots i { width: 8px; height: 8px; border-radius: 50%; background: #2e2e2e; display: block; }
+    .bar .dots i:first-child { background: #3a3a3a; }
+    .bar .grow { flex: 1; }
+    .bar .crate { color: var(--ink-2); }
+    .bar .crate b { color: var(--neon); font-weight: 500; }
+
+    /* -------------------------------------------------------------- body */
+    .body { display: grid; grid-template-columns: 300px 1fr; flex: 1; min-height: 0; }
+
+    .side { border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+
+    .pane-title {
+      display: flex; justify-content: space-between; gap: 8px;
+      padding: 6px 12px; font-size: 10.5px; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--ink-3);
+      border-bottom: 1px solid var(--line-2); background: #0e0e0e;
+    }
+
+    .list { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 6px 0; scrollbar-width: thin; }
+    .list::-webkit-scrollbar { width: 8px; }
+    .list::-webkit-scrollbar-thumb { background: #232323; border-radius: 4px; }
+
+    .row {
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 8px; align-items: center;
+      padding: 6px 12px; cursor: pointer;
+      color: var(--ink-2); border: 0; background: none;
+      font: inherit; text-align: left; width: 100%;
+    }
+
+    .row:hover { color: var(--ink); }
+    .row .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row .name::before { content: "  "; white-space: pre; }
+    .row .tag { font-size: 10.5px; color: var(--ink-3); letter-spacing: .04em; white-space: nowrap; }
+
+    .row.on { background: var(--sel); color: var(--neon); }
+    .row.on .name::before { content: "▌ "; }
+    .row.on .tag { color: var(--neon); }
+
+    .side-foot {
+      margin-top: auto; padding: 8px 12px; border-top: 1px solid var(--line-2);
+      font-size: 10.5px; color: var(--ink-3); line-height: 1.7;
+    }
+
+    .side-foot b { color: var(--ink-2); font-weight: 500; }
+
+    /* ------------------------------------------------------------ content */
+    .view { overflow-y: auto; padding: 4px 22px 26px; scrollbar-width: thin; min-height: 0; }
+    .view::-webkit-scrollbar { width: 8px; }
+    .view::-webkit-scrollbar-thumb { background: #232323; border-radius: 4px; }
+
+    .panel { display: none; }
+    .panel.on { display: block; animation: fade .18s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+    h1 { font-size: 25px; line-height: 1.2; margin: 20px 0 4px; letter-spacing: -.01em; font-weight: 700; }
+    h1 .dash { color: var(--ink-3); }
+    h1 em { color: var(--neon); font-style: normal; }
+    /* título de seção: era h1 (6 h1 na página); vira h2 e mantém o mesmo desenho */
+    h2.section-title { font-size: 25px; line-height: 1.2; margin: 20px 0 4px; letter-spacing: -.01em; font-weight: 700; }
+    h2.section-title::before { content: none; }
+    h2.section-title em { color: var(--neon); font-style: normal; }
+    .kicker { color: var(--ink-3); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; margin: 18px 0 4px; }
+    h2 { font-size: 15px; margin: 22px 0 6px; font-weight: 700; }
+    h2::before { content: "## "; color: var(--neon); }
+    h3 { font-size: 12.5px; margin: 0 0 2px; font-weight: 700; color: var(--ink); }
+    p { margin: 6px 0 10px; color: var(--ink-2); }
+    p b, li b { color: var(--ink); font-weight: 700; }
+
+    .lead { color: var(--ink); font-size: 13.5px; max-width: 74ch; }
+    .lead b { color: var(--neon); }
+
+    ul { list-style: none; padding: 0; margin: 8px 0 14px; }
+    li { padding-left: 16px; position: relative; margin: 4px 0; color: var(--ink-2); }
+    li::before { content: "·"; position: absolute; left: 4px; color: var(--neon); }
+
+    code {
+      font-family: var(--mono); font-size: 12px; color: var(--ink);
+      background: #101010; border: 1px solid var(--line-2); border-radius: 4px; padding: 0 5px;
+    }
+
+    kbd {
+      font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink);
+      border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px;
+      padding: 0 5px; display: inline-block; min-width: 18px; text-align: center;
+      background: #101010;
+    }
+
+    .cmd {
+      display: flex; align-items: center; gap: 8px;
+      background: #050505; border: 1px solid var(--line-2); border-radius: 5px;
+      padding: 8px 10px; margin: 8px 0; font-size: 12px; overflow: hidden;
+    }
+
+    .cmd .p { color: var(--neon); user-select: none; flex: 0 0 auto; }
+    .cmd code { background: none; border: 0; padding: 0; flex: 1 1 auto; min-width: 0; overflow-x: auto; white-space: pre; }
+    .copy {
+      margin-left: auto; flex: 0 0 auto; font-family: var(--mono); font-size: 10px;
+      letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3);
+      background: none; border: 1px solid var(--line-2); border-radius: 4px;
+      padding: 3px 7px; cursor: pointer; text-decoration: none;
+    }
+    .copy:hover { color: var(--neon); border-color: var(--neon); }
+    .copy.ok { color: var(--neon); border-color: var(--neon); }
+
+    table { width: auto; max-width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 12.5px; }
+    td { padding: 5px 26px 5px 6px; border-bottom: 1px solid var(--line-2); vertical-align: top; color: var(--ink-2); }
+    td:first-child { width: 96px; white-space: nowrap; }
+    tr:hover td { color: var(--ink); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+    .chip { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--line); border-radius: 3px; padding: 1px 7px; }
+    .chip.on { color: var(--neon); border-color: rgba(149, 255, 119, .35); }
+    .chip.warn { color: var(--amber); border-color: rgba(255, 207, 92, .3); }
+    .chip.cloud { color: var(--cyan); border-color: rgba(92, 225, 255, .3); }
+
+    .note { border-left: 2px solid var(--line); padding: 6px 0 6px 12px; margin: 12px 0; color: var(--ink-3); font-size: 12.5px; }
+    .note.warn { border-color: var(--amber); }
+    .note b { color: var(--ink-2); }
+
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 10px 0 16px; }
+    .box { border: 1px solid var(--line-2); border-radius: 6px; padding: 10px 12px; background: #0b0b0b; }
+    .box p { margin: 0; font-size: 12px; }
+    .box .num { color: var(--neon); font-size: 10.5px; letter-spacing: .12em; margin-bottom: 2px; }
+
+    /* ---------------------------------------------------------- statusbar */
+    .status {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding: 7px 12px; border-top: 1px solid var(--line);
+      background: #101010; font-size: 11px; color: var(--ink-3);
+    }
+
+    .status .keys { display: flex; gap: 12px; flex-wrap: wrap; }
+    .status .keys span { white-space: nowrap; }
+    .status kbd { font-size: 10px; padding: 0 4px; min-width: 16px; background: #171717; }
+    .status .msg { margin-left: auto; color: var(--neon); display: inline-flex; align-items: center; gap: 6px; }
+
+    .cursor { display: inline-block; width: 7px; height: 12px; background: var(--neon); animation: caret 1.05s steps(1) infinite; }
+    @keyframes caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    /* ------------------------------------------------------------- mobile */
+    @media (max-width: 820px) {
+      body { padding: 8px 8px 0; font-size: 12.5px; }
+      .body { grid-template-columns: 1fr; }
+      .side { border-right: 0; border-bottom: 1px solid var(--line); }
+      .list { max-height: 168px; }
+      .side-foot { display: none; }
+      .view { padding: 0 14px 22px; }
+      h1, h2.section-title { font-size: 20px; }
+      .status { gap: 10px; }
+      .status .keys span:nth-child(n+4) { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .bar .crate { display: none; }
+      .status .keys { display: none; }
+      .status .msg { margin-left: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+      .panel.on { animation: none; }
+    }
+  </style>
+<!-- SEO: canonical, preview social e dados estruturados -->
+  <link rel="canonical" href="https://portellolabs.co/crate-rat/en/" />
+
+  <meta property="og:type" content="website" />
+
+  <meta property="og:site_name" content="Portello Labs" />
+
+  <meta property="og:locale" content="en_US" />
+
+  <meta property="og:title" content="crate-rat · crate manager for DJs" />
+
+  <meta property="og:description" content="crate-rat: a Rust terminal app that keeps the same DJ crate mirrored across several drives, plays the tracks and imports from Spotify, SoundCloud and Tidal." />
+
+  <meta property="og:url" content="https://portellolabs.co/crate-rat/en/" />
+
+  <meta property="og:image" content="https://portellolabs.co/og.png" />
+
+  <meta property="og:image:width" content="1200" />
+
+  <meta property="og:image:height" content="630" />
+
+  <meta property="og:image:alt" content="Portello Labs — custom software, automation and AI" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <meta name="twitter:title" content="crate-rat · crate manager for DJs" />
+
+  <meta name="twitter:description" content="crate-rat: a Rust terminal app that keeps the same DJ crate mirrored across several drives, plays the tracks and imports from Spotify, SoundCloud and Tidal." />
+
+  <meta name="twitter:image" content="https://portellolabs.co/og.png" />
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "crate-rat", "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Gerenciador de crates para DJs", "operatingSystem": "Linux, macOS, Windows", "url": "https://portellolabs.co/crate-rat/en/", "downloadUrl": "https://github.com/anabastos/crate-rat", "softwareVersion": "1.x", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "author": {"@type": "Person", "name": "Ana Bastos"}, "description": "A Rust terminal app that keeps the same DJ crate mirrored across several drives, plays the tracks and imports tags."}
+  </script>
+  <link rel="alternate" hreflang="pt-BR" href="https://portellolabs.co/crate-rat/" />
+  <link rel="alternate" hreflang="en" href="https://portellolabs.co/crate-rat/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://portellolabs.co/crate-rat/" />
+</head>
+
+<body>
+  <div class="frame" role="application" aria-label="crate-rat, terminal-style navigation">
+    <div class="bar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand">crate<b>-rat</b></span>
+      <span class="grow"></span>
+      <span class="crate">CRATE <b>PORTELLO</b> · 3 drives · library.json ok</span>
+    </div>
+
+    <div class="body">
+      <!-- ------------------------------------------------------- sidebar -->
+      <aside class="side">
+        <div class="pane-title"><span>playlists</span><span>6</span></div>
+        <div class="list" id="list" role="tablist" aria-label="Sections">
+          <button class="row on" role="tab" aria-selected="true" data-p="home">
+            <span class="name">crate-rat</span><span class="tag">readme</span>
+          </button>
+          <button class="row" role="tab" aria-selected="false" data-p="conceito">
+            <span class="name">the concept</span><span class="tag">3 ideas</span>
+          </button>
+          <button class="row" role="tab" aria-selected="false" data-p="faz">
+            <span class="name">what it does</span><span class="tag">8 items</span>
+          </button>
+          <button class="row" role="tab" aria-selected="false" data-p="teclas">
+            <span class="name">keys</span><span class="tag">12</span>
+          </button>
+          <button class="row" role="tab" aria-selected="false" data-p="setup">
+            <span class="name">setup</span><span class="tag">required</span>
+          </button>
+          <button class="row" role="tab" aria-selected="false" data-p="rodar">
+            <span class="name">run</span><span class="tag">cargo</span>
+          </button>
+        </div>
+        <div class="side-foot">
+          <div><b>ENTER</b> opens · <b>j/k</b> moves</div>
+          <div><b>1–6</b> jumps straight</div>
+          <div><b>s</b> setup · <b>g</b> github</div>
+        </div>
+      </aside>
+
+      <!-- --------------------------------------------------------- views -->
+      <div class="view" id="view" tabindex="0">
+        <section class="panel on" id="p-home">
+          <div class="kicker">terminal · rust · mit</div>
+          <h1>crate-rat <span class="dash">—</span> <em>one crate, N drives</em></h1>
+          <p class="lead">
+            The same <b>DJ crate</b> mirrored across several paths, played right from the terminal. Each folder is a playlist, each drive is a copy — and the app knows where every track is.
+          </p>
+
+          <div class="chips">
+            <span class="chip on">rust</span>
+            <span class="chip">ratatui</span>
+            <span class="chip on">spotify</span>
+            <span class="chip cloud">soundcloud</span>
+            <span class="chip warn">tidal</span>
+            <span class="chip">rekordbox</span>
+          </div>
+
+          <h2>install</h2>
+          <div class="cmd"><span class="p">$</span><code id="c0">git clone https://github.com/anabastos/crate-rat && cd crate-rat</code><button class="copy" data-copy="c0">copy</button></div>
+          <div class="cmd"><span class="p">$</span><code id="c1">cargo run</code><button class="copy" data-copy="c1">copy</button></div>
+          <p class="note">The Rust toolchain is the only requirement. Tidal downloads are optional and depend on <a href="/tidal/en/">tidal-rat</a>.</p>
+
+          <h2>shortcuts on this page</h2>
+          <table>
+            <tr><td><kbd>j</kbd> <kbd>k</kbd></td><td>moves the selection in the list</td></tr>
+            <tr><td><kbd>enter</kbd></td><td>opens the section</td></tr>
+            <tr><td><kbd>1</kbd>–<kbd>6</kbd></td><td>jumps straight there</td></tr>
+            <tr><td><kbd>s</kbd></td><td>opens the setup</td></tr>
+            <tr><td><kbd>g</kbd></td><td>project github</td></tr>
+          </table>
+        </section>
+
+        <section class="panel" id="p-conceito">
+          <div class="kicker">the concept</div>
+          <h2 class="section-title">Three ideas, <em>nothing more</em></h2>
+          <p class="lead">No hidden database, no cloud library. Everything comes from what's on disk.</p>
+
+          <div class="grid2">
+            <div class="box"><div class="num">01</div><h3>crate</h3><p>A set of folders that should hold the same content — laptop, USB stick, the booth drive.</p></div>
+            <div class="box"><div class="num">02</div><h3>playlist</h3><p>Each subfolder is a playlist. Dropped a file into <code>dnb/liquid</code>? It's a track now.</p></div>
+            <div class="box"><div class="num">03</div><h3>track</h3><p>A file, read with <code>lofty</code>. The same song in 5 folders is one entry with 5 copies.</p></div>
+          </div>
+
+          <h2>how the app sees it</h2>
+          <ul>
+            <li>Paths of the same crate are <b>mirrors</b>: the app compares them and shows what's missing on each drive.</li>
+            <li>A playlist with only imported metadata gets <code>☁</code> and doesn't play — only tracks with a file play.</li>
+            <li>Every track found in any playlist lives once in <code>library.json</code>, with N copies.</li>
+          </ul>
+        </section>
+
+        <section class="panel" id="p-faz">
+          <div class="kicker">what it does</div>
+          <h2 class="section-title">Made for people who <em>carry</em> crate</h2>
+
+          <h2>play and browse</h2>
+          <ul>
+            <li><b>Play/pause in the terminal</b>, with cover art in halfblocks and tags on screen.</li>
+            <li><b>Library explorer</b> (<kbd>b</kbd> or <kbd>/</kbd>) by artist or title, even if the track is in another folder.</li>
+            <li><b>Tags as an index</b>: <kbd>t</kbd> lists tags, <kbd>T</kbd> edits the playlist's tags.</li>
+          </ul>
+
+          <h2>import</h2>
+          <ul>
+            <li><b>Spotify</b>: link + OAuth (PKCE) → title/artist/album/duration. Metadata, not audio.</li>
+            <li><b>SoundCloud</b>: public playlist, no login — downloads the actual audio (direct or HLS).</li>
+            <li><b>Tidal</b>: catalog search (app-only) and downloads via <a href="/tidal/en/">tidal-rat</a> with your account.</li>
+            <li><b>rekordbox 6/7</b>: an orange crate reading <code>master.db</code>, without copying anything.</li>
+          </ul>
+
+          <h2>maintain</h2>
+          <ul>
+            <li><b>Sync status</b> per playlist and per drive.</li>
+            <li><b>Genre tags</b> automatic (MusicBrainz; Last.fm if you have a key), in the background.</li>
+            <li><b>Backup</b> of tags/metadata to a cloud folder, with restore.</li>
+          </ul>
+        </section>
+
+        <section class="panel" id="p-teclas">
+          <div class="kicker">keys</div>
+          <h2 class="section-title">No mouse, <em>no menu</em></h2>
+          <table>
+            <tr><td><kbd>j</kbd> <kbd>k</kbd></td><td>moves between playlists</td></tr>
+            <tr><td><kbd>Tab</kbd></td><td>switches crate</td></tr>
+            <tr><td><kbd>Enter</kbd></td><td>opens the playlist / plays</td></tr>
+            <tr><td><kbd>D</kbd></td><td>downloads missing audio</td></tr>
+            <tr><td><kbd>i</kbd></td><td>imports (Spotify, SoundCloud, Tidal)</td></tr>
+            <tr><td><kbd>b</kbd> <kbd>/</kbd></td><td>library / search</td></tr>
+            <tr><td><kbd>t</kbd></td><td>browses by tag</td></tr>
+            <tr><td><kbd>T</kbd></td><td>edits playlist tags</td></tr>
+            <tr><td><kbd>c</kbd></td><td>manages crates and paths</td></tr>
+            <tr><td><kbd>n</kbd></td><td>new crate</td></tr>
+            <tr><td><kbd>s</kbd></td><td>settings and credentials</td></tr>
+            <tr><td><kbd>q</kbd></td><td>quits (saving a backup)</td></tr>
+          </table>
+        </section>
+
+        <section class="panel" id="p-setup">
+          <div class="kicker">setup</div>
+          <h2 class="section-title">Connecting the <em>services</em></h2>
+          <p class="lead">Three levels of effort: SoundCloud needs nothing, Spotify needs your own app, Tidal needs an app <b>and</b> login.</p>
+
+          <table>
+            <tr><td><span class="chip cloud">soundcloud</span></td><td>nothing to do — paste a public link into <kbd>i</kbd> and <kbd>D</kbd>. Go+ tracks are skipped.</td></tr>
+            <tr><td><span class="chip warn">spotify</span></td><td>app on developer.spotify.com with redirect <code>http://127.0.0.1:8888/callback</code> + Client ID in <kbd>s</kbd> + <kbd>l</kbd> to log in.</td></tr>
+            <tr><td><span class="chip on">tidal</span></td><td>app on developer.tidal.com (search) <b>+</b> <code>tidal-dl-ng</code> logged in (download) <b>+</b> active subscription.</td></tr>
+          </table>
+
+          <h2>full walkthrough</h2>
+          <p>The detailed version — with the exact fields, Spotify's warnings and what to do when Tidal asks for device login:</p>
+          <div class="cmd"><span class="p">$</span><code>open /crate-rat/setup/en</code><a class="copy" href="/crate-rat/setup/en/">open →</a></div>
+
+          <div class="note warn"><b>Tidal:</b> the app (Client ID/Secret) only searches the catalog. Downloads are done by the external binary, logged in with your account — they're two different credentials.</div>
+        </section>
+
+        <section class="panel" id="p-rodar">
+          <div class="kicker">run</div>
+          <h2 class="section-title">Clone and <em>run</em></h2>
+          <div class="cmd"><span class="p">$</span><code id="c2">git clone https://github.com/anabastos/crate-rat</code><button class="copy" data-copy="c2">copy</button></div>
+          <div class="cmd"><span class="p">$</span><code id="c3">cd crate-rat && cargo run</code><button class="copy" data-copy="c3">copy</button></div>
+
+          <h2>optional</h2>
+          <ul>
+            <li><b>tidal-rat</b> to download from Tidal — one-command install on <a href="/tidal/en/">its page</a>.</li>
+            <li><b>Last.fm API key</b> for richer tags than MusicBrainz.</li>
+            <li><b>Cloud folder</b> in <kbd>s</kbd> for tag backups.</li>
+          </ul>
+
+          <div class="note">Without the Rust toolchain, <code>cargo</code> doesn't exist: install it with <code>rustup</code> first.</div>
+        </section>
+      </div>
+    </div>
+
+    <div class="status">
+      <span class="keys">
+        <span><kbd>j</kbd><kbd>k</kbd> move</span>
+        <span><kbd>enter</kbd> open</span>
+        <span><kbd>1</kbd>–<kbd>6</kbd> sections</span>
+        <span><kbd>s</kbd> setup</span>
+        <span><kbd>g</kbd> github</span>
+      </span>
+      <span class="msg"><span id="statusMsg">ready</span><span class="cursor"></span></span>
+    </div>
+  </div>
+
+  <script>
+    var rows = Array.prototype.slice.call(document.querySelectorAll(".row"));
+    var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+    var view = document.getElementById("view");
+    var msg = document.getElementById("statusMsg");
+    var cur = 0;
+
+    function flash(text) {
+      msg.textContent = text;
+      clearTimeout(flash._t);
+      flash._t = setTimeout(function () { msg.textContent = "ready"; }, 1800);
+    }
+
+    function select(i, scroll) {
+      cur = Math.max(0, Math.min(rows.length - 1, i));
+      rows.forEach(function (r, n) {
+        var on = n === cur;
+        r.classList.toggle("on", on);
+        r.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      panels.forEach(function (p) {
+        p.classList.toggle("on", p.id === "p-" + rows[cur].dataset.p);
+      });
+      if (scroll) rows[cur].scrollIntoView({ block: "nearest" });
+      view.scrollTop = 0;
+      if (history.replaceState) history.replaceState(null, "", "#" + rows[cur].dataset.p);
+    }
+
+    rows.forEach(function (r, i) {
+      r.addEventListener("click", function () { select(i); });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      var k = e.key.toLowerCase();
+      if (e.target && /input|textarea/i.test(e.target.tagName)) return;
+      if (k === "j" || e.key === "ArrowDown") { select(cur + 1, true); e.preventDefault(); }
+      else if (k === "k" || e.key === "ArrowUp") { select(cur - 1, true); e.preventDefault(); }
+      else if (e.key === "Enter") { select(cur); flash("opened: " + rows[cur].dataset.p); }
+      else if (/^[1-6]$/.test(k)) { select(parseInt(k, 10) - 1, true); }
+      else if (k === "s") { location.href = "/crate-rat/setup/en/"; }
+      else if (k === "g") { window.open("https://github.com/anabastos/crate-rat", "_blank", "noopener"); }
+      else if (k === "q") { flash("q quits — here it just closes the tab"); }
+    });
+
+    document.querySelectorAll(".copy").forEach(function (btn) {
+      if (btn.tagName === "A") return;
+      btn.addEventListener("click", function () {
+        var el = document.getElementById(btn.dataset.copy);
+        var text = el ? el.textContent : "";
+        var done = function () {
+          var old = btn.textContent;
+          btn.textContent = "copied"; btn.classList.add("ok");
+          setTimeout(function () { btn.textContent = old; btn.classList.remove("ok"); }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
+        else {
+          var r = document.createRange(); r.selectNodeContents(el);
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+          try { document.execCommand("copy"); } catch (err) { }
+          done();
+        }
+      });
+    });
+
+    var hash = (location.hash || "").replace("#", "");
+    if (hash) {
+      var idx = rows.findIndex(function (r) { return r.dataset.p === hash; });
+      if (idx >= 0) select(idx);
+    }
+  </script>
+  <a class="lang-switch" href="/crate-rat/" hreflang="pt-BR" lang="pt-BR" style="position:fixed;right:14px;bottom:14px;z-index:50;font:500 12px/1 JetBrains Mono,ui-monospace,monospace;padding:8px 11px;border:1px solid #2a2f33;border-radius:999px;background:#0d1012;color:#95ff77;text-decoration:none">PT</a>
+</body>
+
+</html>

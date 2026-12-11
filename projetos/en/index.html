@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects · Ana Bastos | Portello Labs</title>
+  <meta name="description" content="Everything Ana Bastos has built: tools, websites, browser experiments and terminal things." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #141617;
+      --line: #272b2c;
+      --ink: #ededed;
+      --ink-soft: #8f9694;
+      --ink-dim: #5f6664;
+      --brand: #95ff77;
+      --accent: #1b02a4;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: radial-gradient(circle at 8% -10%, var(--accent) 0%, var(--bg) 40%), var(--bg);
+      color: var(--ink); line-height: 1.6; overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+    a { color: var(--brand); }
+
+    header.top { border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); background: rgba(10, 10, 10, .82); }
+    .nav { max-width: 1060px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 14px; font-size: 13.5px; }
+    .nav a { color: var(--ink-soft); text-decoration: none; }
+    .nav a:hover { color: var(--brand); }
+    .nav .brand { color: var(--ink); font-weight: 600; }
+    .nav .spacer { flex: 1; }
+
+    .hero { padding: 52px 0 26px; }
+    .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--brand); margin: 0 0 12px; }
+    h1 { font-family: "Sora", sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 46px); line-height: 1.06; letter-spacing: -.03em; margin: 0 0 14px; }
+    h1 em { color: var(--brand); font-style: normal; }
+    .lead { color: var(--ink-soft); font-size: 15.5px; max-width: 64ch; margin: 0 0 20px; }
+    .lead b { color: var(--ink); font-weight: 600; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .filters button {
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase;
+      color: var(--ink-soft); background: none; border: 1px solid var(--line);
+      border-radius: 999px; padding: 6px 12px; cursor: pointer; transition: .15s;
+    }
+    .filters button:hover { color: var(--brand); border-color: var(--brand); }
+    .filters button.on { color: #08120a; background: var(--brand); border-color: var(--brand); }
+
+    section { padding: 26px 0 6px; }
+    h2 { font-family: "Sora", sans-serif; font-size: 15px; letter-spacing: .02em; margin: 0 0 12px; color: var(--ink); }
+    h2 span { color: var(--ink-dim); font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-left: 8px; }
+    h2::before { content: "## "; color: var(--brand); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+
+    .proj {
+      display: flex; flex-direction: column;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      text-decoration: none; color: inherit; overflow: hidden; transition: .18s;
+    }
+    .proj:hover { border-color: var(--brand); transform: translateY(-3px); }
+    .proj:hover .thumb svg { transform: scale(1.03); }
+
+    .thumb { aspect-ratio: 16 / 10; background: #0b0e0f; border-bottom: 1px solid var(--line); overflow: hidden; }
+    .thumb svg, .thumb img { width: 100%; height: 100%; display: block; transition: transform .4s ease; }
+    .thumb img { object-fit: cover; }
+    .thumb.logo { display: flex; align-items: center; justify-content: center; padding: 30px; }
+    .thumb.logo img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+    .thumb.plate { background: #fffcF0; display: flex; align-items: center; justify-content: center; padding: 26px; }
+    .thumb.plate img { object-fit: contain; }
+    .body { padding: 15px 17px 17px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    h3 { font-family: "Sora", sans-serif; font-size: 16px; margin: 0; color: var(--ink); }
+    .year { margin-left: auto; font-family: var(--mono); font-size: 10.5px; color: var(--ink-dim); letter-spacing: .06em; }
+    .lang { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+    p { margin: 0; font-size: 13.4px; color: var(--ink-soft); }
+    .go { margin-top: auto; padding-top: 8px; font-family: var(--mono); font-size: 11.5px; color: var(--brand); }
+
+    .proj.feature { border-color: rgba(149, 255, 119, .35); }
+
+    .empty { color: var(--ink-dim); font-size: 13.5px; padding: 8px 0 20px; }
+
+    .cta { margin: 28px 0 10px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+    .cta p { color: var(--ink-soft); font-size: 14px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; text-decoration: none; border-radius: 10px; padding: 11px 16px; border: 1px solid var(--line); color: var(--ink); transition: .16s; }
+    .btn:hover { border-color: var(--brand); color: var(--brand); }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: #08120a; }
+    .btn.primary:hover { background: #a6ff8c; color: #08120a; }
+
+    footer.bot { border-top: 1px solid var(--line); margin-top: 22px; padding: 22px 0 44px; font-size: 12.5px; color: var(--ink-dim); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+    footer.bot a { color: var(--ink-soft); text-decoration: none; }
+    footer.bot a:hover { color: var(--brand); }
+
+    @media (max-width: 620px) {
+      .nav a.hide-m { display: none; }
+      .cta { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+<!-- SEO: canonical, preview social e dados estruturados -->
+  <link rel="canonical" href="https://portellolabs.co/projetos/en/" />
+
+  <meta property="og:type" content="website" />
+
+  <meta property="og:site_name" content="Portello Labs" />
+
+  <meta property="og:locale" content="en_US" />
+
+  <meta property="og:title" content="Projects · Ana Bastos | Portello Labs" />
+
+  <meta property="og:description" content="Everything Ana Bastos has built: tools, websites, browser experiments and terminal things." />
+
+  <meta property="og:url" content="https://portellolabs.co/projetos/en/" />
+
+  <meta property="og:image" content="https://portellolabs.co/og.png" />
+
+  <meta property="og:image:width" content="1200" />
+
+  <meta property="og:image:height" content="630" />
+
+  <meta property="og:image:alt" content="Portello Labs — custom software, automation and AI" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <meta name="twitter:title" content="Projects · Ana Bastos | Portello Labs" />
+
+  <meta name="twitter:description" content="Everything Ana Bastos has built: tools, websites, browser experiments and terminal things." />
+
+  <meta name="twitter:image" content="https://portellolabs.co/og.png" />
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Projects · Ana Bastos", "url": "https://portellolabs.co/projetos/en/", "description": "Tools, websites, experiments and terminal things built by Ana Bastos.", "isPartOf": {"@type": "WebSite", "name": "Portello Labs", "url": "https://portellolabs.co/en/"}}
+  </script>
+  <link rel="alternate" hreflang="pt-BR" href="https://portellolabs.co/projetos/" />
+  <link rel="alternate" hreflang="en" href="https://portellolabs.co/projetos/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://portellolabs.co/projetos/" />
+</head>
+
+<body>
+  <header class="top">
+    <nav class="nav">
+      <a class="brand" href="https://portellolabs.co/en/">Portello Labs</a>
+      <span class="spacer"></span>
+      <a class="hide-m" href="/mentorias/en/">mentoring</a>
+      <a class="hide-m" href="/crate-rat/en/">crate-rat</a>
+      <a href="https://github.com/anabastos" target="_blank" rel="noopener">github →</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">projects · ana bastos</p>
+      <h1>Everything I've <em>built</em> that's still standing</h1>
+      <p class="lead">
+        Tools I actually use, live websites, browser experiments and terminal things. If it's here, it opens — every card leads to the working project, not a mockup.
+      </p>
+      <div class="filters" id="filters">
+        <button class="on" data-f="all">all</button>
+        <button data-f="tool">tools</button>
+        <button data-f="site">websites</button>
+        <button data-f="exp">experiments</button>
+      </div>
+    </section>
+
+    <section data-group="tool">
+      <h2>Tools <span>what I maintain</span></h2>
+      <div class="grid">
+        <a class="proj feature" href="/crate-rat/en/" data-tag="tool">
+          <div class="thumb"><img src="../assets/crate-rat.png" alt="crate-rat" loading="lazy"></div>
+          <div class="body">
+            <div class="top"><h3>crate-rat</h3><span class="lang">rust</span><span class="year">2026</span></div>
+            <p>Terminal app that keeps the same DJ crate mirrored across several drives — playlists by folder, sync per drive, import from Spotify/SoundCloud/Tidal.</p>
+            <span class="go">portellolabs.co/crate-rat/en →</span>
+          </div>
+        </a>
+
+        <a class="proj feature" href="/tidal/en/" data-tag="tool">
+          <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect width="320" height="200" fill="#0b0e0f"/>
+              <g stroke="#95ff77" fill="none" stroke-width="2" opacity=".85">
+                <path d="M24 76c22-26 44-26 66 0s44 26 66 0 44-26 66 0 44 26 66 0"/>
+                <path d="M24 104c22-26 44-26 66 0s44 26 66 0 44-26 66 0 44 26 66 0" opacity=".5"/>
+                <path d="M24 132c22-26 44-26 66 0s44 26 66 0 44-26 66 0 44 26 66 0" opacity=".25"/>
+              </g>
+              <path d="M160 138v26m0 0l-9-9m9 9l9-9" stroke="#95ff77" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            </svg></div>
+          <div class="body">
+            <div class="top"><h3>tidal-rat</h3><span class="lang">python</span><span class="year">2026</span></div>
+            <p>Runs <code>tidal-dl-ng</code> from our own copy (upstream went offline in 2026), with a one-command installer and a private web interface for server-side downloads.</p>
+            <span class="go">portellolabs.co/tidal/en →</span>
+          </div>
+        </a>
+
+        <a class="proj feature" href="https://app.portellolabs.co/watch" data-tag="tool">
+          <div class="thumb"><img src="../assets/rambdacast.png" alt="rambdacast" loading="lazy"></div>
+          <div class="body">
+            <div class="top"><h3>rambdacast</h3><span class="lang">node · hls</span><span class="year">2026</span></div>
+            <p>A home-made live streaming pipeline: OBS sends RTMP, the service runs MediaMTX and serves HLS to the watch page.</p>
+            <span class="go">app.portellolabs.co/watch →</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://anabastos.me/faceteer/" data-tag="tool">
+          <div class="thumb logo"><img src="../assets/faceteer-logo.png" alt="faceteer" loading="lazy"></div>
+          <div class="body">
+            <div class="top"><h3>faceteer</h3><span class="lang">javascript</span><span class="year">2019</span></div>
+            <p>Facebook scraper built with Puppeteer, with an in-browser viewer.</p>
+            <span class="go">anabastos.me/faceteer →</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://www.npmjs.com/package/daledale" data-tag="tool">
+          <div class="thumb"><img src="../assets/daledale.jpg" alt="daledale" loading="lazy"></div>
+          <div class="body">
+            <div class="top"><h3>daledale</h3><span class="lang">javascript</span><span class="year">2019</span></div>
+            <p>npm package: 🕺🍻 dale dale dale dale PQP.</p>
+            <span class="go">npmjs.com/package/daledale →</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://github.com/Buzzlabs/brazilian-utils" target="_blank" rel="noopener" data-tag="tool">
+          <div class="thumb plate"><img src="../assets/bu-logo.png" alt="Brazilian Utils" loading="lazy"></div>
+          <div class="body">
+            <div class="top"><h3>brazilian-utils</h3><span class="lang">typescript</span><span class="year">2026</span></div>
+            <p>Utilities for Brazilian data (CPF, CNPJ, CEP, phone numbers, dates). Contributor — 28 commits.</p>
+            <span class="go">github.com/Buzzlabs/brazilian-utils →</span>
+          </div>
+        </a>
+
+
+        <a class="proj" href="https://anabastos.me/pokemon-showdown-multiplier/" data-tag="tool">
+          <div class="thumb" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 30%,rgba(149,255,119,.10),transparent 65%),#080a0d">
+            <img src="../assets/pokemon-icon.png" alt="Pokémon Showdown Multipliers" style="width:56px;height:56px;border-radius:12px" loading="lazy">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#95ff77">matchup</div>
+            <div style="font-family:Sora,sans-serif;font-size:13px;color:#9aa3ad">×0.5 · ×2 · ×4</div>
+          </div>
+          <div class="body">
+            <div class="top"><h3>pokémon showdown</h3><span class="lang">chrome mv3</span><span class="year">2024</span></div>
+            <p>Extension that reads your Showdown battle and shows, in real time, the type multiplier for both active Pokémon.</p>
+            <span class="go">install →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section data-group="site">
+      <h2>Websites <span>live now</span></h2>
+      <div class="grid">
+        <a class="proj" href="https://gambiconf.dev/" data-tag="site">
+          <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect width="320" height="200" fill="#0b0e0f"/>
+              <g stroke="#95ff77" fill="none" stroke-width="2">
+                <path d="M92 62h136v40a34 34 0 0 1-34 34h-68a34 34 0 0 1-34-34z" opacity=".85"/>
+                <path d="M92 84h136" opacity=".4"/>
+              </g>
+              <text x="160" y="118" font-family="Sora, sans-serif" font-size="34" font-weight="800" fill="#95ff77" text-anchor="middle" opacity=".95">G</text>
+              <g stroke="#95ff77" stroke-width="2" fill="none" opacity=".5">
+                <circle cx="160" cy="52" r="6"/>
+                <path d="M160 30v10M160 66v8"/>
+              </g>
+            </svg></div>
+          <div class="body">
+            <div class="top"><h3>GambiConf</h3><span class="lang">svelte</span><span class="year">2022</span></div>
+            <p>Website for the Blow Your Mind conference — schedule, tickets and event content.</p>
+            <span class="go">gambiconf.dev →</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://anabastos.me/dj/" data-tag="site">
+          <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect width="320" height="200" fill="#0b0e0f"/>
+              <g fill="#95ff77" opacity=".85">
+                <rect x="56" y="104" width="12" height="46" rx="3"/>
+                <rect x="76" y="86" width="12" height="64" rx="3" opacity=".7"/>
+                <rect x="96" y="66" width="12" height="84" rx="3" opacity=".9"/>
+                <rect x="116" y="94" width="12" height="56" rx="3" opacity=".55"/>
+                <rect x="136" y="74" width="12" height="76" rx="3" opacity=".8"/>
+              </g>
+              <circle cx="216" cy="104" r="46" fill="none" stroke="#95ff77" stroke-width="2" opacity=".7"/>
+              <circle cx="216" cy="104" r="10" fill="#95ff77"/>
+              <path d="M216 58v-8" stroke="#95ff77" stroke-width="2" opacity=".6"/>
+              <rect x="56" y="158" width="92" height="2" fill="#95ff77" opacity=".3"/>
+            </svg></div>
+          <div class="body">
+            <div class="top"><h3>anabastos.me/dj</h3><span class="lang">html</span><span class="year">2026</span></div>
+            <p>My DJ website: sets, dates, press kit and event feed.</p>
+            <span class="go">anabastos.me/dj →</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://blog.anabastos.me/" data-tag="site">
+          <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect width="320" height="200" fill="#0b0e0f"/>
+              <text x="48" y="96" font-family="Georgia, serif" font-size="72" fill="#95ff77" opacity=".35">“</text>
+              <g stroke="#95ff77" stroke-width="2" opacity=".75" stroke-linecap="round">
+                <path d="M88 74h180M88 96h180M88 118h136"/>
+              </g>
+              <path d="M88 142h96" stroke="#95ff77" stroke-width="2" opacity=".3" stroke-linecap="round"/>
+            </svg></div>
+          <div class="body">
+            <div class="top"><h3>blog</h3><span class="lang">static</span><span class="year">2026</span></div>
+            <p>Writing about code, music and whatever else comes to mind.</p>
+            <span class="go">blog.anabastos.me →</span>
+          </div>
+        </a>
+
+        <a class="proj" href="/mentorias/en/" data-tag="site">
+          <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect width="320" height="200" fill="#0b0e0f"/>
+              <rect x="54" y="44" width="212" height="112" rx="6" fill="none" stroke="#95ff77" stroke-width="2" opacity=".85"/>
+              <g font-family="JetBrains Mono, monospace" fill="#95ff77" opacity=".85" font-size="17">
+                <text x="76" y="88">∑ x² = 42</text>
+                <text x="76" y="118" opacity=".65">λ f. f(x)</text>
+              </g>
+              <path d="M76 132h96" stroke="#95ff77" stroke-width="3" opacity=".4" stroke-linecap="round"/>
+              <path d="M210 168l16 12" stroke="#95ff77" stroke-width="3" opacity=".5" stroke-linecap="round"/>
+            </svg></div>
+          <div class="body">
+            <div class="top"><h3>mentoring</h3><span class="lang">service</span><span class="year">2026</span></div>
+            <p>Computer Science and Math classes — plans, prices and booking.</p>
+            <span class="go">portellolabs.co/mentorias/en →</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://anabastos.me/e-a-faculdade/" target="_blank" rel="noopener" data-tag="site">
+          <div class="thumb"><img src="../assets/e-a-faculdade.png" alt="What about college?" loading="lazy"></div>
+          <div class="body">
+            <div class="top"><h3>what about college?</h3><span class="lang">javascript</span><span class="year">2017</span></div>
+            <p>Courses left × courses per semester × chance of failing = the year you graduate (in Portuguese).</p>
+            <span class="go">calculate →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section data-group="exp">
+      <h2>Experiments <span>things I made out of curiosity</span></h2>
+      <div class="grid">
+        <a class="proj" href="https://github.com/anabastos/node4noobs" target="_blank" rel="noopener" data-tag="exp">
+          <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect width="320" height="200" fill="#0b0e0f"/>
+              <g stroke="#95ff77" fill="none" stroke-width="1.6" opacity=".55">
+                <path d="M160 60L96 110M160 60l64 50M96 110l34 44M224 110l-34 44M96 110h128M130 154h60"/>
+              </g>
+              <g fill="#0b0e0f" stroke="#95ff77" stroke-width="2">
+                <circle cx="160" cy="60" r="13"/>
+                <circle cx="96" cy="110" r="10"/>
+                <circle cx="224" cy="110" r="10"/>
+                <circle cx="130" cy="154" r="9"/>
+                <circle cx="190" cy="154" r="9"/>
+              </g>
+              <text x="160" y="64" font-family="JetBrains Mono, monospace" font-size="10" fill="#95ff77" text-anchor="middle">4</text>
+            </svg></div>
+          <div class="body">
+            <div class="top"><h3>node4noobs</h3><span class="lang">tutorial</span><span class="year">2020</span></div>
+            <p>Open material for learning Node.js from scratch (in Portuguese) — 487 stars and still in use.</p>
+            <span class="go">github.com/anabastos/node4noobs →</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://anabastos.me/lang-brackets/" data-tag="exp">
+          <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect width="320" height="200" fill="#0b0e0f"/>
+              <g stroke="#95ff77" fill="none" stroke-width="2" opacity=".8">
+                <path d="M160 44v28M160 72H80v28M160 72h80v28"/>
+                <path d="M80 100v22M80 122H48v22M80 122h32v22"/>
+                <path d="M240 100v22M240 122h-32v22M240 122h32v22"/>
+              </g>
+              <g fill="#95ff77" opacity=".9">
+                <circle cx="160" cy="44" r="4"/><circle cx="48" cy="144" r="4"/><circle cx="112" cy="144" r="4"/>
+                <circle cx="208" cy="144" r="4"/><circle cx="272" cy="144" r="4"/>
+              </g>
+            </svg></div>
+          <div class="body">
+            <div class="top"><h3>lang-brackets</h3><span class="lang">html</span><span class="year">2018</span></div>
+            <p>🥊 Programming language bracket: pick your favorite until only one is left.</p>
+            <span class="go">vote →</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://anabastos.github.io/Unknown-Pleasures-Perlin-Noise/" data-tag="exp">
+          <div class="thumb"><img src="../assets/unknown-pleasures.gif" alt="Unknown Pleasures, animated Perlin noise" loading="lazy"></div>
+          <div class="body">
+            <div class="top"><h3>unknown pleasures</h3><span class="lang">javascript</span><span class="year">2016</span></div>
+            <p>Perlin noise generating the Joy Division cover, in real time.</p>
+            <span class="go">see →</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://anabastos.me/Trabalho-Computacao-Grafica/" data-tag="exp">
+          <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect width="320" height="200" fill="#0b0e0f"/>
+              <g stroke="#95ff77" fill="none" stroke-width="2" opacity=".85">
+                <path d="M116 74l44-24 44 24v52l-44 24-44-24z"/>
+                <path d="M116 74l44 24 44-24M160 98v52"/>
+              </g>
+              <g stroke="#95ff77" stroke-width="1.2" opacity=".28">
+                <path d="M116 74l-40 22v50l40 24M204 74l40 22v50l-40 24"/>
+                <path d="M76 96l40 24-40 24M244 96l-40 24 40 24"/>
+              </g>
+            </svg></div>
+          <div class="body">
+            <div class="top"><h3>computer graphics project</h3><span class="lang">javascript</span><span class="year">2016</span></div>
+            <p>Computer graphics project from PUC-SP (2016) — a 3D scene in the browser.</p>
+            <span class="go">see →</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://anabastos.me/Functional-Programming-In-Javascript/" data-tag="exp">
+          <div class="thumb"><img src="../assets/fp-in-js.png" alt="Functional Programming in Javascript" loading="lazy"></div>
+          <div class="body">
+            <div class="top"><h3>fp in javascript</h3><span class="lang">gitbook</span><span class="year">2017</span></div>
+            <p>Open book on functional programming in JS (in Portuguese): lambda calculus, currying, immutability, combinators and architecture.</p>
+            <span class="go">read →</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://github.com/anabastos/naruto-theme" target="_blank" rel="noopener" data-tag="exp">
+          <div class="thumb"><img src="../assets/naruto-theme.png" alt="naruto-theme" loading="lazy"></div>
+          <div class="body">
+            <div class="top"><h3>naruto-theme</h3><span class="lang">vscode theme</span><span class="year">2019</span></div>
+            <p>VS Code theme in Naruto orange — installable as an extension.</p>
+            <span class="go">github.com/anabastos/naruto-theme →</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://github.com/anabastos/awesome-pesquisa" target="_blank" rel="noopener" data-tag="exp">
+          <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect width="320" height="200" fill="#0b0e0f"/>
+              <g stroke="#95ff77" fill="none" stroke-width="2" opacity=".85">
+                <path d="M76 54h72a12 12 0 0 1 12 12v80a12 12 0 0 0-12-12H76z"/>
+                <path d="M244 54h-72a12 12 0 0 0-12 12v80a12 12 0 0 1 12-12h72z" opacity=".7"/>
+              </g>
+              <path d="M160 66v80" stroke="#95ff77" stroke-width="1.5" opacity=".4"/>
+              <g stroke="#95ff77" stroke-width="2" opacity=".35" stroke-linecap="round">
+                <path d="M92 82h44M92 96h44M92 110h32"/>
+              </g>
+              <path d="M212 96l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="none" stroke="#95ff77" stroke-width="1.6" opacity=".8"/>
+            </svg></div>
+          <div class="body">
+            <div class="top"><h3>awesome-pesquisa</h3><span class="lang">curated list</span><span class="year">2018</span></div>
+            <p>A list of research content in Portuguese — papers, courses and references.</p>
+            <span class="go">github.com/anabastos/awesome-pesquisa →</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://anabastos.me/PatriotaAdventures-basic8/" target="_blank" rel="noopener" data-tag="exp">
+          <div class="thumb"><img src="../assets/patriota.png" alt="Patriota Adventures" loading="lazy"></div>
+          <div class="body">
+            <div class="top"><h3>patriota adventures</h3><span class="lang">basic8</span><span class="year">2020</span></div>
+            <p>Bullet hell made in BASIC8 during a livestream in the pandemic: four stages, max niobium and the disk's original sprite.</p>
+            <span class="go">play →</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://anabastos.me/Gatineos_Attractor_SPJAM_2016/" target="_blank" rel="noopener" data-tag="exp">
+          <div class="thumb"><img src="../assets/gatineo.png" alt="Gatineos Attractor" loading="lazy"></div>
+          <div class="body">
+            <div class="top"><h3>gatineos attractor</h3><span class="lang">phaser</span><span class="year">2016</span></div>
+            <p>Build a little house for the kitty and drag over the item it asks for. Made in a day and a half at SPJAM 2016.</p>
+            <span class="go">play →</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://github.com/anabastos/Functional-Light-JS" target="_blank" rel="noopener" data-tag="exp">
+          <div class="thumb" style="display:grid;place-items:center;background:linear-gradient(160deg,#101418,#080a0d);border:1px solid var(--line)">
+            <div style="font-family:Sora,sans-serif;text-align:left;padding:8px 22px">
+              <div style="font-size:13px;letter-spacing:.22em;color:var(--brand);text-transform:uppercase">pt-br translation</div>
+              <div style="font-size:26px;font-weight:800;line-height:1.05;color:#eef0f2">functional-<br>light<br>javascript</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6a737d;margin-top:8px">11 chapters · 3 appendices</div>
+            </div>
+          </div>
+          <div class="body">
+            <div class="top"><h3>functional-light js</h3><span class="lang">translation</span><span class="year">2026</span></div>
+            <p>Kyle Simpson's whole book in Portuguese: chapters, appendices, a single glossary and rewritten internal links.</p>
+            <span class="go">read on github →</span>
+          </div>
+        </a>
+
+        
+        <a class="proj" href="https://github.com/anabastos/tau-js" target="_blank" rel="noopener" data-tag="exp">
+          <div class="thumb"><img src="../assets/tau-js.gif" alt="tau-js" loading="lazy"></div>
+          <div class="body">
+            <div class="top"><h3>tau-js</h3><span class="lang">javascript</span><span class="year">2019</span></div>
+            <p>A one-line lib about the constant τ (2π): conversions, trigonometry and the joke that π is wrong.</p>
+            <span class="go">see on github →</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://anabastos.github.io/mozao/" target="_blank" rel="noopener" data-tag="exp">
+          <div class="thumb"><img src="../assets/mozao.png" alt="Mozao 2017" loading="lazy"></div>
+          <div class="body">
+            <div class="top"><h3>mozao 2017</h3><span class="lang">html</span><span class="year">2017</span></div>
+            <p>A "MOZAO" (boyfriend) job posting with a hiring process, benefits and requirements. It was a joke — and became her most-starred README.</p>
+            <span class="go">see the posting →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <div class="empty" id="empty" style="display:none">nothing in this filter.</div>
+
+    <div class="cta">
+      <p>There's a lot more that never became a website — repos, translations and drafts.</p>
+      <a class="btn primary" href="https://github.com/anabastos" target="_blank" rel="noopener">see all repos →</a>
+    </div>
+
+    <footer class="bot">
+      <span>Ana Luiza Portello Bastos · Portello Labs</span>
+      <span><a href="https://anabastos.me">anabastos.me</a> · <a href="https://portellolabs.co">portellolabs.co</a> · <a href="mailto:hello@anabastos.me">hello@anabastos.me</a></span>
+    </footer>
+  </main>
+
+  <script>
+    var btns = Array.prototype.slice.call(document.querySelectorAll("#filters button"));
+    var sections = Array.prototype.slice.call(document.querySelectorAll("section[data-group]"));
+    var items = Array.prototype.slice.call(document.querySelectorAll(".proj"));
+    var empty = document.getElementById("empty");
+
+    function apply(f) {
+      var shown = 0;
+      btns.forEach(function (b) { b.classList.toggle("on", b.dataset.f === f); });
+      items.forEach(function (el) {
+        var ok = f === "all" || el.dataset.tag === f;
+        el.style.display = ok ? "" : "none";
+        if (ok) shown++;
+      });
+      sections.forEach(function (s) {
+        var vis = Array.prototype.some.call(s.querySelectorAll(".proj"), function (el) { return el.style.display !== "none"; });
+        s.style.display = vis ? "" : "none";
+      });
+      empty.style.display = shown ? "none" : "";
+    }
+
+    btns.forEach(function (b) { b.addEventListener("click", function () { apply(b.dataset.f); }); });
+  </script>
+  <a class="lang-switch" href="/projetos/" hreflang="pt-BR" lang="pt-BR" style="position:fixed;right:14px;bottom:14px;z-index:50;font:500 12px/1 JetBrains Mono,ui-monospace,monospace;padding:8px 11px;border:1px solid #2a2f33;border-radius:999px;background:#0d1012;color:#95ff77;text-decoration:none">PT</a>
+</body>
+
+</html>
