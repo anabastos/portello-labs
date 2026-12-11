@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tidal-rat · Portello Labs</title>
+  <meta name="description" content="The tidal-dl-ng we use: our own copy, installable with one command." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #141414;
+      --line: #262626;
+      --ink: #ededed;
+      --ink-soft: #8f8f8f;
+      --brand: #95ff77;
+      --accent: #1b02a4;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: radial-gradient(circle at 10% -10%, var(--accent) 0%, var(--bg) 42%), var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 48px 20px 64px;
+    }
+
+    .wrap { max-width: 720px; margin: 0 auto; }
+
+    .mark {
+      font-family: "Sora", sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-family: "Sora", sans-serif;
+      font-size: clamp(30px, 7vw, 44px);
+      line-height: 1.1;
+      margin: 0 0 12px;
+      letter-spacing: -.02em;
+    }
+
+    .lead { color: var(--ink-soft); font-size: 16px; margin: 0 0 34px; max-width: 56ch; }
+    .lead b { color: var(--ink); font-weight: 600; }
+
+    /* o rato do crate-rat (splash.rs), arco-íris corrente e dança no clique */
+    .ratart {
+      margin: -10px 0 30px; padding: 0; font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px; line-height: 1.12; white-space: pre; overflow: hidden;
+      display: inline-block; user-select: none; cursor: pointer;
+      background-image: linear-gradient(115deg, #ff00aa, #ffd400, #95ff77, #5ce1ff, #7aa2ff, #ff00aa);
+      background-size: 300% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 10px rgba(255, 0, 170, .22)) brightness(1.22) saturate(1.15);
+      animation: ratColor 7s linear infinite, bob 6s ease-in-out infinite;
+    }
+    @keyframes ratColor { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
+    .ratart.dance { animation: ratColor .7s linear infinite, dance .5s ease-in-out 4; }
+    @keyframes dance {
+      0%   { transform: translate(0, 0) rotate(0); }
+      25%  { transform: translate(-3px, -3px) rotate(-3deg); }
+      50%  { transform: translate(3px, -2px) rotate(3deg); }
+      75%  { transform: translate(-2px, 2px) rotate(-2deg); }
+      100% { transform: translate(0, 0) rotate(0); }
+    }
+
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+    h2 {
+      font-family: "Sora", sans-serif;
+      font-size: 14px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin: 34px 0 12px;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 18px 16px;
+    }
+
+    .cmd {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #0d0d0d;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+
+    .cmd + .cmd { margin-top: 10px; }
+
+    .cmd .prompt { color: var(--brand); user-select: none; }
+    .cmd code { color: var(--ink); white-space: pre-wrap; word-break: break-all; }
+
+    .copy {
+      margin-left: auto;
+      flex: 0 0 auto;
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 5px 9px;
+      cursor: pointer;
+      transition: .15s;
+    }
+
+    .copy:hover { color: var(--brand); border-color: var(--brand); }
+    .copy.ok { color: var(--brand); border-color: var(--brand); }
+
+    .alt { margin-top: 12px; font-size: 13px; color: var(--ink-soft); }
+    .alt code {
+      font-family: "JetBrains Mono", monospace;
+      color: var(--ink);
+      background: #0d0d0d;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 12px;
+    }
+
+    ol { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 14.5px; }
+    ol li { margin-bottom: 10px; }
+    ol b { color: var(--ink); font-weight: 600; }
+
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 14px;
+      transition: .15s;
+    }
+
+    .btn:hover { border-color: var(--brand); color: var(--brand); }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: #08120a; }
+    .btn.primary:hover { background: #a6ff8c; color: #08120a; }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    footer a { color: var(--ink-soft); }
+    footer a:hover { color: var(--brand); }
+
+    @media (max-width: 520px) {
+      .cmd { font-size: 12px; }
+      .copy { font-size: 10px; }
+    }
+  </style>
+<!-- SEO: canonical, preview social e dados estruturados -->
+  <link rel="canonical" href="https://portellolabs.co/tidal/en/" />
+
+  <meta property="og:type" content="website" />
+
+  <meta property="og:site_name" content="Portello Labs" />
+
+  <meta property="og:locale" content="en_US" />
+
+  <meta property="og:title" content="tidal-rat · Portello Labs" />
+
+  <meta property="og:description" content="The tidal-dl-ng we use: our own copy, installable with one command." />
+
+  <meta property="og:url" content="https://portellolabs.co/tidal/en/" />
+
+  <meta property="og:image" content="https://portellolabs.co/og.png" />
+
+  <meta property="og:image:width" content="1200" />
+
+  <meta property="og:image:height" content="630" />
+
+  <meta property="og:image:alt" content="Portello Labs — custom software, automation and AI" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <meta name="twitter:title" content="tidal-rat · Portello Labs" />
+
+  <meta name="twitter:description" content="The tidal-dl-ng we use: our own copy, installable with one command." />
+
+  <meta name="twitter:image" content="https://portellolabs.co/og.png" />
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebPage", "name": "tidal-rat", "url": "https://portellolabs.co/tidal/en/", "description": "Install tidal-dl-ng with one command.", "isPartOf": {"@type": "WebSite", "name": "Portello Labs", "url": "https://portellolabs.co/en/"}}
+  </script>
+  <link rel="alternate" hreflang="pt-BR" href="https://portellolabs.co/tidal/" />
+  <link rel="alternate" hreflang="en" href="https://portellolabs.co/tidal/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://portellolabs.co/tidal/" />
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="mark">Portello Labs · tool</div>
+    <h1>tidal-rat</h1>
+    <p class="lead">
+      The <b>tidal-dl-ng</b> we use, in our own copy. The original project went offline in July 2026 (<code>pip install tidal-dl-ng</code> no longer works), so this one stays installable — even if every third-party fork disappears.
+    </p>
+
+    <pre class="ratart" id="ratart" title="press it and it dances">          __             _,-"~^"-.
+        _// )      _,-"~`         `.
+      ." ( /`"-,-"`                 ;
+     / 6                             ;
+    /           ,             ,-"     ;
+   (,__.--.      \           /        ;
+    //'   /`-.\   |          |        `._________
+      _.-'_/`  )  )--...,,,___\     \-----------,)
+    ((("~` _.-'.-'           __`-.   )         //
+          ((("`             (((---~"`         //
+                                             ((________________
+                                             `----""""~~~~^^^```"#;</pre>
+
+    <h2>Install</h2>
+    <div class="card">
+      <div class="cmd">
+        <span class="prompt">$</span>
+        <code id="c1">uv tool install "git+https://github.com/anabastos/tidal-rat"</code>
+        <button class="copy" data-copy="c1">copy</button>
+      </div>
+      <div class="cmd">
+        <span class="prompt">$</span>
+        <code id="c2">curl -fsSL https://raw.githubusercontent.com/anabastos/tidal-rat/main/install.sh | bash</code>
+        <button class="copy" data-copy="c2">copy</button>
+      </div>
+      <p class="alt">
+        The second command works with <code>uv</code> or <code>pipx</code> and checks the binary at the end. Requires Python 3.12/3.13.
+      </p>
+    </div>
+
+    <h2>Download on the web</h2>
+    <div class="card">
+      <p class="alt" style="margin-top:0">
+        If you'd rather not install anything: paste a Tidal link (track, playlist, album or video) into the web interface, the download runs on the server and it hands you the finished file. Requires an active Tidal subscription; if it asks you to log in, the page itself shows the
+        <code>link.tidal.com/…</code> link to authorize.
+      </p>
+      <div class="links" style="margin-top:14px">
+        <a class="btn primary" href="https://app.portellolabs.co/tidal-rat/">open the interface →</a>
+      </div>
+    </div>
+
+    <h2>First use</h2>
+    <div class="card">
+      <ol>
+        <li>Run <b><code>tdn</code></b> (or <code>tidal-dl-ng</code>).</li>
+        <li>It prints a link <code>link.tidal.com/…</code> valid for <b>~5 minutes</b> — open it and authorize with your Tidal account.</li>
+        <li>Download: <b><code>tdn dl "https://tidal.com/browse/playlist/…"</code></b>. Requires an active subscription.</li>
+      </ol>
+    </div>
+
+    <h2>In crate-rat</h2>
+    <div class="card">
+      <p class="alt" style="margin-top:0">
+        The <a href="/crate-rat/en/" style="color:var(--brand)">crate-rat</a> uses it to download music from Tidal.
+      </p>
+    </div>
+
+    <div class="links">
+      <a class="btn primary" href="https://github.com/anabastos/tidal-rat">repo on GitHub →</a>
+      <a class="btn" href="/crate-rat/en/">crate-rat →</a>
+    </div>
+
+    <footer>
+      tidal-dl-ng code, licensed <a href="https://github.com/anabastos/tidal-rat/blob/main/LICENSE">AGPL-3.0</a>. Personal use, with your own Tidal account and subscription.
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var el = document.getElementById(btn.dataset.copy);
+        var text = el ? el.textContent : '';
+        var done = function () {
+          var old = btn.textContent;
+          btn.textContent = 'copied';
+          btn.classList.add('ok');
+          setTimeout(function () { btn.textContent = old; btn.classList.remove('ok'); }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, done);
+        } else {
+          var r = document.createRange();
+          r.selectNodeContents(el);
+          var s = window.getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
+          try { document.execCommand('copy'); } catch (e) { }
+          done();
+        }
+      });
+    });
+  </script>
+<script>
+    (function () {
+      var rat = document.getElementById('ratart');
+      if (!rat) return;
+      rat.addEventListener('click', function () {
+        rat.classList.remove('dance');
+        void rat.offsetWidth;
+        rat.classList.add('dance');
+        clearTimeout(rat._t);
+        rat._t = setTimeout(function () { rat.classList.remove('dance'); }, 2100);
+      });
+    })();
+  </script>
+  <a class="lang-switch" href="/tidal/" hreflang="pt-BR" lang="pt-BR" style="position:fixed;right:14px;bottom:14px;z-index:50;font:500 12px/1 JetBrains Mono,ui-monospace,monospace;padding:8px 11px;border:1px solid #2a2f33;border-radius:999px;background:#0d1012;color:#95ff77;text-decoration:none">PT</a>
+</body>
+
+</html>

@@ -64,4 +64,19 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://portellolabs.co/mentorias/en/</loc>
+  </url>
+  <url>
+    <loc>https://portellolabs.co/projetos/en/</loc>
+  </url>
+  <url>
+    <loc>https://portellolabs.co/crate-rat/en/</loc>
+  </url>
+  <url>
+    <loc>https://portellolabs.co/crate-rat/setup/en/</loc>
+  </url>
+  <url>
+    <loc>https://portellolabs.co/jogos/en/</loc>
+  </url>
 </urlset>

@@ -1,19 +1,248 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portello Labs - Portello Information Technology Consulting. IT solutions for SMBs, startups, and independent professionals." />
+  <title>Portello Labs — custom software, automation and AI</title>
+  <meta name="description" content="Software consulting and development: WhatsApp bots, websites, AI assistants, custom systems, payment integrations and automation. Freelance and mid-term projects." />
   <meta name="facebook-domain-verification" content="jnb2jogqrohtyhndc1g7yx48vg9q7b" />
-  <title>Portello Labs | IT Consulting</title>
+  <meta name="theme-color" content="#08090a" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon/favicon-512.png" />
   <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css" />
-<!-- SEO: canonical, preview social e dados estruturados -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #08090a;
+      --card: #101316;
+      --line: #1e2226;
+      --line-2: #171a1d;
+      --ink: #f0f2f1;
+      --ink-soft: #9aa1a0;
+      --ink-dim: #646c6b;
+      --brand: #95ff77;
+      --indigo: #1b02a4;
+      --max: 1120px;
+      --display: "Sora", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Inter", system-ui, sans-serif; font-size: 16px; line-height: 1.65;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+
+    ::selection { background: var(--brand); color: #07120a; }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .skip {
+      position: absolute; left: -999px; top: 0; background: var(--brand); color: #07120a;
+      padding: 10px 16px; border-radius: 0 0 10px 0; z-index: 100; font-weight: 600;
+    }
+    .skip:focus { left: 0; }
+
+    /* ---------------------------------------------------------------- nav */
+    .top { position: fixed; inset: 0 0 auto; z-index: 50; border-bottom: 1px solid transparent; transition: background .25s, border-color .25s, backdrop-filter .25s; }
+    .top.scrolled { background: rgba(8, 9, 10, .78); backdrop-filter: blur(14px); border-bottom-color: var(--line); }
+
+    .nav { max-width: var(--max); margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; gap: 20px; }
+    .mark { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .mark img { width: 26px; height: 26px; }
+    .mark span { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
+    .mark span i { color: var(--brand); font-style: normal; }
+
+    .links { display: flex; gap: 26px; margin-left: auto; font-size: 14px; }
+    .links a { color: var(--ink-soft); text-decoration: none; position: relative; padding: 4px 0; transition: color .18s; }
+    .links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: var(--brand); transition: right .22s ease; }
+    .links a:hover, .links a.active { color: var(--ink); }
+    .links a:hover::after, .links a.active::after { right: 0; }
+
+    .nav-cta { font-size: 13.5px; font-weight: 600; text-decoration: none; color: #07120a; background: var(--brand); border-radius: 999px; padding: 9px 16px; transition: transform .16s, box-shadow .2s; white-space: nowrap; }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 26px -10px rgba(149, 255, 119, .8); }
+
+    .burger { display: none; margin-left: auto; background: none; border: 0; color: var(--ink); font: inherit; font-size: 13px; padding: 8px 0; }
+    .menu { display: none; }
+
+    /* --------------------------------------------------------------- hero */
+    .hero { position: relative; padding: 124px 0 66px; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -20% -10% auto; height: 720px; pointer-events: none;
+      background:
+        radial-gradient(58% 60% at 18% 8%, rgba(27, 2, 164, .55), transparent 62%),
+        radial-gradient(40% 44% at 82% 0%, rgba(149, 255, 119, .12), transparent 60%);
+      filter: blur(6px);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+      background-image: linear-gradient(var(--line-2) 1px, transparent 1px), linear-gradient(90deg, var(--line-2) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(70% 60% at 40% 20%, #000 20%, transparent 78%);
+      -webkit-mask-image: radial-gradient(70% 60% at 40% 20%, #000 20%, transparent 78%);
+    }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+
+    .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--brand); margin: 0 0 18px; display: flex; align-items: center; gap: 10px; }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--brand); display: inline-block; }
+
+    h1 { font-family: var(--display); font-weight: 800; letter-spacing: -.035em; font-size: clamp(36px, 5.4vw, 58px); line-height: 1.04; margin: 0 0 22px; max-width: 17ch; }
+    h1 em { font-style: normal; color: var(--brand); }
+
+    .hero-copy { font-size: 17px; color: var(--ink-soft); max-width: 46ch; margin: 0 0 30px; }
+    .hero-copy b { color: var(--ink); font-weight: 600; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-size: 14.5px; font-weight: 600; padding: 13px 20px; border-radius: 12px; border: 1px solid var(--line); color: var(--ink); transition: .18s; }
+    .btn:hover { border-color: var(--brand); color: var(--brand); transform: translateY(-1px); }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: #07120a; }
+    .btn.primary:hover { background: #a9ff90; color: #07120a; box-shadow: 0 12px 34px -16px rgba(149, 255, 119, .9); }
+    .btn .arrow { transition: transform .18s; }
+    .btn:hover .arrow { transform: translateX(3px); }
+
+    .proof { display: flex; flex-wrap: wrap; gap: 26px; margin: 30px 0 0; padding: 0; list-style: none; }
+    .proof li { font-size: 12px; color: var(--ink-dim); font-family: var(--mono); letter-spacing: .02em; }
+    .proof b { display: block; color: var(--ink); font-family: var(--display); font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+
+    .term { background: linear-gradient(180deg, #14171a, #0b0d0f); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 40px 80px -50px #000; font-family: var(--mono); font-size: 12.5px; }
+    .term-bar { display: flex; align-items: center; gap: 7px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: #0d1012; }
+    .term-bar i { width: 9px; height: 9px; border-radius: 50%; background: #262b2e; display: block; }
+    .term-bar i:first-child { background: #333a3d; }
+    .term-bar span { margin-left: 8px; color: var(--ink-dim); font-size: 11px; letter-spacing: .04em; }
+    .term-body { padding: 16px; line-height: 2; }
+    .term-body .p { color: var(--brand); }
+    .term-body .k { color: var(--ink); }
+    .term-body .c { color: var(--ink-dim); }
+    .term-body .ok { color: var(--brand); }
+    .term-body .warn { color: #ffcf5c; }
+    .caret { display: inline-block; width: 7px; height: 13px; background: var(--brand); vertical-align: -2px; animation: blink 1.05s steps(1) infinite; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    /* ----------------------------------------------------------- marquee */
+    .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; overflow: hidden; background: #0a0c0d; }
+    .strip-track { display: flex; gap: 40px; width: max-content; animation: roll 34s linear infinite; }
+    .strip span { font-family: var(--mono); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); white-space: nowrap; }
+    .strip span::after { content: "·"; margin-left: 40px; color: var(--line); }
+    @keyframes roll { to { transform: translateX(-50%); } }
+
+    /* ---------------------------------------------------------- sections */
+    section { padding: 88px 0; border-top: 1px solid var(--line-2); }
+    h2 { font-family: var(--display); font-weight: 700; letter-spacing: -.03em; font-size: clamp(26px, 3.8vw, 40px); line-height: 1.1; margin: 0 0 14px; max-width: 22ch; }
+    .sub { color: var(--ink-soft); max-width: 56ch; margin: 0 0 42px; font-size: 15.5px; }
+
+    /* services */
+    .services { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; border-top: 1px solid var(--line); }
+    .svc { position: relative; display: grid; grid-template-columns: 46px 1fr; gap: 4px 14px; padding: 22px 10px 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding-left .2s; }
+    .svc::before { content: ""; position: absolute; left: -14px; right: -14px; top: 0; bottom: 0; z-index: -1; background: linear-gradient(90deg, rgba(149, 255, 119, .07), transparent 70%); opacity: 0; transition: opacity .2s; border-radius: 8px; }
+    .svc:hover::before { opacity: 1; }
+    .svc:hover { padding-left: 10px; }
+    .svc-n { font-family: var(--mono); font-size: 11px; color: var(--ink-dim); padding-top: 7px; }
+    .svc h3 { font-family: var(--display); font-size: 17.5px; font-weight: 600; margin: 0 0 3px; letter-spacing: -.01em; }
+    .svc p { margin: 0; font-size: 13.8px; color: var(--ink-soft); grid-column: 2; }
+
+    /* processo */
+    .proc { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 34px; border-top: 1px solid var(--line); }
+    .step { position: relative; padding: 26px 20px 26px 0; border-right: 1px solid var(--line); }
+    .step:last-child { border-right: 0; }
+    .step::before { content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 4px rgba(149, 255, 119, .12); }
+    .step .n { font-family: var(--mono); font-size: 11px; color: var(--brand); letter-spacing: .12em; }
+    .step h4 { font-family: var(--display); font-size: 15px; margin: 8px 0 6px; font-weight: 600; }
+    .step p { margin: 0; font-size: 13.2px; color: var(--ink-soft); }
+    .proc-note { margin: 26px 0 0; font-family: var(--mono); font-size: 12px; color: var(--ink-dim); }
+
+    /* sobre */
+    .about { display: grid; grid-template-columns: 1.25fr .75fr; gap: 56px; align-items: start; }
+    .about p { color: var(--ink-soft); font-size: 15.5px; margin: 0 0 16px; max-width: 60ch; }
+    .about p b { color: var(--ink); font-weight: 600; }
+    .side-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; position: sticky; top: 92px; }
+    .side-card h3 { font-family: var(--display); font-size: 14px; margin: 0 0 12px; color: var(--ink); }
+    .side-card ul { list-style: none; margin: 0; padding: 0; }
+    .side-card li { position: relative; padding: 8px 0 8px 20px; font-size: 13.6px; color: var(--ink-soft); border-bottom: 1px solid var(--line-2); }
+    .side-card li:last-child { border-bottom: 0; }
+    .side-card li::before { content: "→"; position: absolute; left: 0; color: var(--brand); font-size: 12px; }
+    .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+    .stack span { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+
+    /* contato */
+    .contact { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .contact-inner {
+      border: 1px solid rgba(149, 255, 119, .28); border-radius: 24px; padding: 52px 44px;
+      background:
+        radial-gradient(80% 120% at 0% 0%, rgba(149, 255, 119, .12), transparent 55%),
+        radial-gradient(70% 120% at 100% 100%, rgba(27, 2, 164, .5), transparent 60%),
+        #0b0e0f;
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: 36px; align-items: center;
+    }
+    .contact-inner h2 { font-size: clamp(28px, 4.4vw, 44px); margin-bottom: 10px; max-width: 18ch; }
+    .contact-inner p { color: var(--ink-soft); margin: 0 0 24px; max-width: 44ch; }
+    .contact-links { display: grid; gap: 8px; }
+    .contact-links a { display: flex; align-items: center; justify-content: space-between; gap: 14px; text-decoration: none; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; background: rgba(8, 9, 10, .45); transition: .18s; }
+    .contact-links a:hover { border-color: var(--brand); background: rgba(149, 255, 119, .06); }
+    .contact-links small { font-family: var(--mono); font-size: 10.5px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: .1em; display: block; }
+    .contact-links b { font-weight: 500; font-size: 14px; }
+    .contact-links .go { color: var(--brand); font-family: var(--mono); font-size: 13px; }
+
+    /* footer */
+    footer.site { border-top: 1px solid var(--line); margin-top: 88px; padding: 40px 0 30px; background: #060707; }
+    .foot { max-width: var(--max); margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+    .foot img { width: 190px; opacity: .9; }
+    .foot h4 { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); margin: 0 0 12px; font-weight: 500; }
+    .foot a, .foot p { display: block; color: var(--ink-soft); text-decoration: none; font-size: 13.4px; margin: 0 0 8px; }
+    .foot a:hover { color: var(--brand); }
+    .foot-bottom { max-width: var(--max); margin: 34px auto 0; padding: 18px 24px 0; border-top: 1px solid var(--line-2); display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; font-size: 11.8px; color: var(--ink-dim); font-family: var(--mono); }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.2, .7, .3, 1), transform .6s cubic-bezier(.2, .7, .3, 1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ------------------------------------------------------------ mobile */
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .term { max-width: 460px; }
+      .services { grid-template-columns: 1fr; }
+      .proc { grid-template-columns: 1fr 1fr; }
+      .step { border-right: 0; border-bottom: 1px solid var(--line); padding-right: 16px; }
+      .about { grid-template-columns: 1fr; gap: 28px; }
+      .side-card { position: static; }
+      .contact-inner { grid-template-columns: 1fr; padding: 34px 26px; }
+      .foot { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      html { scroll-padding-top: 72px; }
+      .nav { padding: 14px 18px; gap: 12px; }
+      .links, .nav-cta { display: none; }
+      .burger { display: block; }
+      .menu.open { display: grid; gap: 2px; padding: 8px 18px 16px; background: rgba(8, 9, 10, .97); border-bottom: 1px solid var(--line); }
+      .menu.open a { text-decoration: none; color: var(--ink); padding: 12px 0; border-bottom: 1px solid var(--line-2); font-size: 15px; }
+      .menu.open a:last-child { color: var(--brand); border-bottom: 0; }
+      .hero { padding: 104px 0 56px; }
+      .hero-copy { font-size: 15.5px; }
+      section { padding: 60px 0; }
+      .proc { grid-template-columns: 1fr; }
+      .step { padding: 20px 0; }
+      .contact { padding: 0 14px; }
+      .contact-inner { padding: 28px 20px; border-radius: 18px; }
+      .foot { grid-template-columns: 1fr; gap: 24px; }
+      footer.site { margin-top: 60px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+<!-- SEO: canonical, social preview and structured data -->
   <link rel="canonical" href="https://portellolabs.co/en/" />
 
   <link rel="alternate" hreflang="pt-BR" href="https://portellolabs.co/" />
@@ -28,9 +257,11 @@
 
   <meta property="og:locale" content="en_US" />
 
-  <meta property="og:title" content="Portello Labs | IT Consulting" />
+  <meta property="og:locale:alternate" content="pt_BR" />
 
-  <meta property="og:description" content="Portello Labs - Portello Information Technology Consulting. IT solutions for SMBs, startups, and independent professionals." />
+  <meta property="og:title" content="Portello Labs — custom software, automation and AI" />
+
+  <meta property="og:description" content="Software consulting and development: WhatsApp bots, websites, AI assistants, custom systems, payment integrations and automation. Freelance and mid-term…" />
 
   <meta property="og:url" content="https://portellolabs.co/en/" />
 
@@ -40,205 +271,280 @@
 
   <meta property="og:image:height" content="630" />
 
-  <meta property="og:image:alt" content="Portello Labs — software sob medida, automação e IA" />
+  <meta property="og:image:alt" content="Portello Labs — custom software, automation and AI" />
 
   <meta name="twitter:card" content="summary_large_image" />
 
-  <meta name="twitter:title" content="Portello Labs | IT Consulting" />
+  <meta name="twitter:title" content="Portello Labs — custom software, automation and AI" />
 
-  <meta name="twitter:description" content="Portello Labs - Portello Information Technology Consulting. IT solutions for SMBs, startups, and independent professionals." />
+  <meta name="twitter:description" content="Software consulting and development: WhatsApp bots, websites, AI assistants, custom systems, payment integrations and automation. Freelance and mid-term…" />
 
   <meta name="twitter:image" content="https://portellolabs.co/og.png" />
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "Organization", "name": "Portello Labs", "alternateName": "Portello Information Technology Consulting", "url": "https://portellolabs.co/", "logo": "https://portellolabs.co/assets/logo/nav-logo.png", "image": "https://portellolabs.co/og.png", "description": "IT consulting and software development: WhatsApp bots, websites, AI assistants, custom systems, payment integrations and automations.", "founder": {"@type": "Person", "name": "Ana Luiza Portello Bastos"}, "sameAs": ["https://github.com/anabastos", "https://anabastos.me/"]}
+  {"@context": "https://schema.org", "@type": "Organization", "name": "Portello Labs", "alternateName": "Portello Information Technology Consulting", "url": "https://portellolabs.co/en/", "logo": "https://portellolabs.co/assets/logo/nav-logo.png", "image": "https://portellolabs.co/og.png", "description": "Software consulting and development: WhatsApp bots, websites, AI assistants, custom systems, payment integrations and automation.", "founder": {"@type": "Person", "name": "Ana Luiza Portello Bastos"}, "sameAs": ["https://github.com/anabastos", "https://anabastos.me/"]}
   </script>
 </head>
-<body>
-  <div class="bg-orb orb-a" aria-hidden="true"></div>
-  <div class="bg-orb orb-b" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="#top" aria-label="Portello Labs">
-        <img class="brand-icon" src="../assets/logo/icone-verde-neon.png" alt="" width="28" height="28" />
-        <span class="brand-text">
-          <span class="brand-main">Portello Labs</span>
-          <span class="brand-sub">Composing problems into solutions</span>
-        </span>
+<body>
+  <a class="skip" href="#services">Skip to content</a>
+
+  <header class="top" id="top">
+    <div class="nav">
+      <a class="mark" href="#top" aria-label="Portello Labs, home">
+        <img src="../assets/logo/icone-verde-neon.png" alt="" />
+        <span>portello<i>.labs</i></span>
       </a>
-      <nav class="nav" id="main-nav" aria-label="Main navigation">
+      <nav class="links" aria-label="Sections">
         <a href="#services">Services</a>
         <a href="#process">Process</a>
         <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="/mentorias/en/">Mentoring</a>
       </nav>
-      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <a class="nav-cta" href="https://wa.me/5511986993010" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
+    <nav class="menu" id="menu" aria-label="Menu">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="/mentorias/en/">Mentoring</a>
+      <a href="#contact">Contact →</a>
+    </nav>
   </header>
 
-  <main id="top">
+  <main>
     <section class="hero">
-      <img class="hero-pattern" src="../assets/pattern/fluxo-verde-azul.png" alt="" aria-hidden="true" />
-      <div class="container hero-grid">
+      <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow">Tech Services • Freelance • Consulting</p>
-          <h1>IT solutions to unlock your business's next step.</h1>
+          <p class="eyebrow">freelance · consulting · custom software</p>
+          <h1>Your next step in software, <em>no drama</em>.</h1>
           <p class="hero-copy">
-            Specialized support for smaller projects and high-impact freelance work: websites, bots,
-            automation, custom systems, and payment integrations.
+            Websites, WhatsApp bots, automation, AI and custom systems — built by someone who has
+            <b>been coding for 10+ years</b> and can explain what she's doing.
           </p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="https://wa.me/5511986993010" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-            <a class="btn btn-secondary" href="https://calendar.app.google/7jMRsV2HJP9zzm17A" target="_blank" rel="noopener noreferrer">Book a call</a>
+          <div class="cta-row">
+            <a class="btn primary" href="https://wa.me/5511986993010" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span class="arrow">→</span></a>
+            <a class="btn" href="https://calendar.app.google/7jMRsV2HJP9zzm17A" target="_blank" rel="noopener noreferrer">Book a call</a>
           </div>
-          <ul class="quick-info">
-            <li><strong>Phone:</strong> +55 11 98699-3010</li>
-            <li><strong>Email:</strong> hello@portellolabs.co</li>
-            <li><strong>In-person meetings (by appointment):</strong> Avenida Angelica 321, Suite 118</li>
+          <ul class="proof">
+            <li><b>10+ years</b>product and engineering</li>
+            <li><b>60/40</b>upfront + on delivery</li>
+            <li><b>Invoice</b>and digital contract</li>
           </ul>
         </div>
-        <aside class="hero-card reveal">
-          <h2>How it works</h2>
-          <ol>
-            <li>Initial briefing and scope alignment.</li>
-            <li>Requirements and timeline organized in Notion.</li>
-            <li>Incremental deliveries with follow-up calls.</li>
-            <li>Final approval and handoff with support.</li>
-          </ol>
-          <p class="pill">Payment: 60% upfront + 40% on delivery</p>
-          <p class="pill">Digital contract: DocuSign or Gov.br</p>
-          <p class="pill">Invoice issued</p>
+
+        <aside class="term" aria-label="Summary of how the work is run">
+          <div class="term-bar"><i></i><i></i><i></i><span>portello — zsh</span></div>
+          <div class="term-body">
+            <div><span class="p">$</span> <span class="k">portello status</span></div>
+            <div><span class="c">briefing</span> <span class="ok">ok</span> scope agreed</div>
+            <div><span class="c">planning</span> <span class="ok">ok</span> backlog in notion</div>
+            <div><span class="c">delivery</span> <span class="ok">ok</span> incremental</div>
+            <div><span class="c">support</span> <span class="warn">30 days included</span></div>
+            <div><span class="p">$</span> <span class="k">contact --now</span> <span class="caret"></span></div>
+          </div>
         </aside>
       </div>
     </section>
 
-    <section class="section" id="services">
-      <div class="container">
-        <p class="eyebrow">Our Services</p>
-        <h2>Practical packages built for real business pain points</h2>
-        <div class="cards">
-          <article class="card reveal">
-            <img class="card-icon" src="../assets/icons/automacao.png" alt="" />
-            <h3>WhatsApp Bots</h3>
-            <p>24/7 automated support, lead capture, and CRM/spreadsheet integration.</p>
-          </article>
-          <article class="card reveal">
-            <img class="card-icon" src="../assets/icons/acesso.png" alt="" />
-            <h3>Interactive Websites</h3>
-            <p>Fast, responsive, SEO-ready websites focused on conversion.</p>
-          </article>
-          <article class="card reveal">
-            <img class="card-icon" src="../assets/icons/inteligencia.png" alt="" />
-            <h3>AI Assistants</h3>
-            <p>GPT-powered chatbots and assistants for support, recommendations, and automation.</p>
-          </article>
-          <article class="card reveal">
-            <img class="card-icon" src="../assets/icons/estrutura.png" alt="" />
-            <h3>Custom Systems</h3>
-            <p>Backends, APIs, and databases tailored to your business core.</p>
-          </article>
-          <article class="card reveal">
-            <img class="card-icon" src="../assets/icons/integracao.png" alt="" />
-            <h3>Payment Integrations</h3>
-            <p>PIX, card, boleto, and notifications for an automated sales flow.</p>
-          </article>
-          <article class="card reveal">
-            <img class="card-icon" src="../assets/icons/solucao.png" alt="" />
-            <h3>Full Platforms</h3>
-            <p>E-commerce and member areas with management dashboard and scalability.</p>
-          </article>
-          <article class="card reveal">
-            <img class="card-icon" src="../assets/icons/dados.png" alt="" />
-            <h3>Business Automation</h3>
-            <p>Scripts to remove repetitive tasks and generate reliable reporting.</p>
-          </article>
-          <article class="card reveal">
-            <img class="card-icon" src="../assets/icons/seguranca.png" alt="" />
-            <h3>Post-Delivery Support</h3>
-            <p>30 days of support, basic training, and mobile optimization refinements.</p>
-          </article>
+    <div class="strip" aria-hidden="true">
+      <div class="strip-track">
+        <span>golang</span><span>elixir</span><span>typescript</span><span>python</span><span>clojure</span><span>react</span><span>node.js</span><span>postgres</span><span>docker</span><span>aws</span>
+        <span>golang</span><span>elixir</span><span>typescript</span><span>python</span><span>clojure</span><span>react</span><span>node.js</span><span>postgres</span><span>docker</span><span>aws</span>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">services</p>
+          <h2>Practical packages for real business pain</h2>
+          <p class="sub">Each one can be a standalone freelance job or part of a bigger project. Scope, timeline and price are set before we start.</p>
+        </div>
+
+        <div class="services reveal">
+          <a class="svc" href="#contact">
+            <span class="svc-n">01</span>
+            <div><h3>WhatsApp bots</h3><p>24/7 automated customer service, lead capture and integration with your CRM or spreadsheets.</p></div>
+          </a>
+          <a class="svc" href="#contact">
+            <span class="svc-n">02</span>
+            <div><h3>Interactive websites</h3><p>Fast, responsive, SEO-optimized websites built to convert.</p></div>
+          </a>
+          <a class="svc" href="#contact">
+            <span class="svc-n">03</span>
+            <div><h3>AI assistants</h3><p>GPT-powered chatbots and agents for customer service, recommendations and automation.</p></div>
+          </a>
+          <a class="svc" href="#contact">
+            <span class="svc-n">04</span>
+            <div><h3>Custom systems</h3><p>Backends, APIs and databases tailored to the core of your business.</p></div>
+          </a>
+          <a class="svc" href="#contact">
+            <span class="svc-n">05</span>
+            <div><h3>Payment integrations</h3><p>PIX, cards, boleto and notifications for an automated sales flow.</p></div>
+          </a>
+          <a class="svc" href="#contact">
+            <span class="svc-n">06</span>
+            <div><h3>Full platforms</h3><p>E-commerce and members areas with an admin dashboard, built to scale.</p></div>
+          </a>
+          <a class="svc" href="#contact">
+            <span class="svc-n">07</span>
+            <div><h3>Business automation</h3><p>Scripts that remove repetitive work and produce reliable reports.</p></div>
+          </a>
+          <a class="svc" href="#contact">
+            <span class="svc-n">08</span>
+            <div><h3>Post-delivery support</h3><p>30 days of support, basic training and mobile refinements.</p></div>
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="process">
-      <div class="container process-grid">
-        <div>
-          <p class="eyebrow">Work Process</p>
+    <section id="process">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">process</p>
           <h2>Transparency from first contact to delivery</h2>
-          <p>
-            Every project follows clear steps, continuous documentation, and validation checkpoints.
-            The goal is to reduce risk, speed up decisions, and keep you in control.
-          </p>
+          <p class="sub">Clear stages, ongoing documentation and validation checkpoints. The goal is to reduce risk and keep you in control.</p>
         </div>
-        <div class="timeline reveal">
-          <p><strong>1. Diagnosis:</strong> first call via Calendly or Google Calendar.</p>
-          <p><strong>2. Planning:</strong> requirements and backlog documented in Notion.</p>
-          <p><strong>3. Execution:</strong> progressive deliveries with recurring demos.</p>
-          <p><strong>4. Formalization:</strong> standard digital contract for both sides.</p>
-          <p><strong>5. Business payment:</strong> invoicing via Nubank PJ account.</p>
+
+        <div class="proc reveal">
+          <div class="step"><span class="n">01</span><h4>Discovery</h4><p>An initial call via Calendly or Google Calendar to understand the problem.</p></div>
+          <div class="step"><span class="n">02</span><h4>Planning</h4><p>Requirements and backlog documented in Notion, with a timeline.</p></div>
+          <div class="step"><span class="n">03</span><h4>Execution</h4><p>Incremental deliveries with regular demos.</p></div>
+          <div class="step"><span class="n">04</span><h4>Contract</h4><p>A standard digital contract (DocuSign or Gov.br) that protects both sides.</p></div>
+          <div class="step"><span class="n">05</span><h4>Payment</h4><p>60% upfront and 40% on delivery, with an invoice.</p></div>
         </div>
+        <p class="proc-note">// billed through a business account · Nubank</p>
       </div>
     </section>
 
-    <section class="section" id="about">
-      <div class="container about-grid">
-        <div class="about-panel reveal">
-          <p class="eyebrow">About Me</p>
+    <section id="about">
+      <div class="wrap about">
+        <div class="reveal">
+          <p class="eyebrow">about</p>
           <h2>Ana Luiza Portello Bastos</h2>
           <p>
-            Software developer with over 10 years of experience in national and multinational companies,
-            focused on distributed systems, APIs, and scalable solutions.
+            Software developer with <b>over 10 years</b> of experience at Brazilian and multinational
+            companies, focused on distributed systems, APIs and scalable solutions.
           </p>
           <p>
-            Computer Science graduate from PUC-SP and postgraduate student in Higher Education Teaching.
-            Hands-on experience with Golang, Clojure, Elixir, TypeScript, Python, Java, React, and Node.js.
+            B.Sc. in Computer Science from <b>PUC-SP</b> and graduate student in Higher Education Teaching.
+            Experience with Golang, Clojure, Elixir, TypeScript, Python, Java, React and Node.js.
           </p>
           <p>
-            Beyond development, I work with mentoring and tech education to support teams,
-            entrepreneurs, and professionals in digital transformation.
+            Beyond development, I work in <b>mentoring and tech education</b>, supporting teams,
+            founders and professionals through digital transformation.
           </p>
+          <div class="stack" aria-label="Technologies">
+            <span>go</span><span>elixir</span><span>clojure</span><span>typescript</span><span>python</span><span>java</span><span>react</span><span>node</span><span>postgres</span><span>docker</span>
+          </div>
         </div>
-        <div class="about-panel reveal">
+
+        <div class="side-card reveal">
           <h3>Why work with me</h3>
-          <ul class="checklist">
-            <li>Transparent, fixed pricing.</li>
-            <li>Architecture designed for growth.</li>
-            <li>Clear communication and frequent follow-up.</li>
-            <li>Practical experience with SMBs, startups, and tech teams.</li>
-            <li>Technical and didactic approach to speed up adoption.</li>
+          <ul>
+            <li>Fixed, transparent pricing</li>
+            <li>Architecture designed to grow</li>
+            <li>Straightforward communication and frequent check-ins</li>
+            <li>Hands-on experience with small businesses, startups and tech teams</li>
+            <li>A technical, teaching-minded approach that speeds up adoption</li>
           </ul>
+          <div class="stack">
+            <span>remote</span><span>são paulo</span><span>brazil</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-contact" id="contact">
-      <div class="container contact-wrap reveal">
-        <p class="eyebrow">Contact</p>
-        <h2>Ready to turn your idea into execution?</h2>
-        <p>
-          For quick freelance projects or mid-term initiatives, get in touch and receive an initial direction at no cost.
-        </p>
-        <div class="contact-list">
-          <a href="https://wa.me/5511986993010" target="_blank" rel="noopener noreferrer">WhatsApp: +55 11 98699-3010</a>
-          <a href="mailto:hello@portellolabs.co">Email: hello@portellolabs.co</a>
-          <a href="https://calendar.app.google/7jMRsV2HJP9zzm17A" target="_blank" rel="noopener noreferrer">Book an online call</a>
+    <section id="contact" style="border-top:0;padding:0 0 10px">
+      <div class="contact">
+        <div class="contact-inner reveal">
+          <div>
+            <p class="eyebrow">contact</p>
+            <h2>Ready to get your idea off the ground?</h2>
+            <p>Quick freelance jobs or mid-term projects: tell me what you need and get free initial guidance.</p>
+            <a class="btn primary" href="https://wa.me/5511986993010" target="_blank" rel="noopener noreferrer">Start a conversation <span class="arrow">→</span></a>
+          </div>
+
+          <div class="contact-links">
+            <a href="https://wa.me/5511986993010" target="_blank" rel="noopener noreferrer">
+              <span><small>whatsapp</small><b>11 98699-3010</b></span><span class="go">→</span>
+            </a>
+            <a href="mailto:contato@portellolabs.co">
+              <span><small>email</small><b>contato@portellolabs.co</b></span><span class="go">→</span>
+            </a>
+            <a href="https://calendar.app.google/7jMRsV2HJP9zzm17A" target="_blank" rel="noopener noreferrer">
+              <span><small>calendar</small><b>book an online call</b></span><span class="go">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-wrap">
-      <img class="footer-logo" src="../assets/logo/assinatura-verde-neon.png" alt="Portello Labs - Composing problems into solutions" />
-      <div class="footer-links">
-        <p>Portello Information Technology Consulting</p>
-        <p>Tax ID (CNPJ): 55.928.230/0001-07</p>
-        <p><a href="../politica-de-privacidade/en/" rel="noopener">Privacy Policy</a></p>
+  <footer class="site">
+    <div class="foot">
+      <div>
+        <img src="../assets/logo/assinatura-verde-neon.png" alt="Portello Labs — Composing problems into solutions" />
+        <p style="margin-top:14px;max-width:34ch">Software consulting and development. Freelance work, automation and custom products.</p>
       </div>
+      <div>
+        <h4>site</h4>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+      </div>
+      <div>
+        <h4>more</h4>
+        <a href="/projetos/en/">Projects</a>
+        <a href="/mentorias/en/">Mentoring and classes</a>
+        <a href="/politica-de-privacidade/en/">Privacy policy</a>
+        <a href="/" hreflang="pt-BR" lang="pt-BR">Versão em português</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Portello Information Technology Consulting · CNPJ 55.928.230/0001-07</span>
+      <span>© 2026 · made in são paulo</span>
     </div>
   </footer>
 
-  <script src="../script.js"></script>
+  <script>
+    var head = document.getElementById("top");
+    var onScroll = function () { head.classList.toggle("scrolled", window.scrollY > 12); };
+    onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+
+    var burger = document.getElementById("burger");
+    var menu = document.getElementById("menu");
+    burger.addEventListener("click", function () {
+      var open = menu.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.textContent = open ? "Close" : "Menu";
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") {
+        menu.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+        burger.textContent = "Menu";
+      }
+    });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: .12, rootMargin: "0px 0px -40px" });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+    var ids = ["services", "process", "about"];
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll(".links a"));
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
+  </script>
 </body>
+
 </html>

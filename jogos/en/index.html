@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Games · Portello Labs</title>
+  <meta name="description" content="Ana Bastos's games and interactive experiments, each on its own GitHub Pages: Gatineo Attractor, Patriota Adventures, pacman-palavras, lang-brackets and more." />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08090a; --card: #121415; --line: #24282a; --ink: #ededed;
+      --soft: #8f9694; --dim: #5f6664; --brand: #95ff77; --accent: #1b02a4;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: radial-gradient(circle at 10% -10%, var(--accent) 0%, var(--bg) 42%), var(--bg);
+      color: var(--ink); font-family: "Inter", system-ui, sans-serif; line-height: 1.6;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+    a { color: var(--brand); }
+
+    header.top { border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: rgba(8, 9, 10, .82); }
+    .nav { max-width: 1000px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 14px; font-size: 13.5px; }
+    .nav a { color: var(--soft); text-decoration: none; }
+    .nav a:hover { color: var(--brand); }
+    .nav .brand { color: var(--ink); font-weight: 600; }
+    .nav .spacer { flex: 1; }
+
+    .hero { padding: 54px 0 22px; }
+    .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--brand); margin: 0 0 14px; }
+    h1 { font-family: "Sora", sans-serif; font-size: clamp(30px, 6vw, 46px); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 14px; }
+    h1 em { color: var(--brand); font-style: normal; }
+    .lead { color: var(--soft); max-width: 62ch; margin: 0; font-size: 15.5px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; padding: 26px 0 10px; }
+    .game {
+      display: flex; flex-direction: column; text-decoration: none; color: inherit;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      transition: transform .18s, border-color .18s;
+    }
+    .game:hover { transform: translateY(-3px); border-color: var(--brand); }
+
+    .cover { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .cover span { font-family: var(--mono); font-size: clamp(20px, 4vw, 30px); letter-spacing: .12em; }
+
+    .cover.gatineo { background: linear-gradient(160deg, #b48cff, #6a3fd6 60%, #2b1668); }
+    .cover.gatineo span { color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+    .cover.patriota { background: linear-gradient(160deg, #17331f, #0b1a10 60%, #05100a); }
+    .cover.patriota span { color: var(--brand); text-shadow: 0 0 22px rgba(149,255,119,.6); }
+    .cover.pacman { background: linear-gradient(160deg, #1c1c2e, #0a0a14); }
+    .cover.pacman span { color: #ffe14d; }
+    .cover.brackets { background: linear-gradient(160deg, #2b1a12, #120b08); }
+    .cover.brackets span { color: #ff9f5c; }
+    .cover.holo { background: linear-gradient(160deg, #ff6fd8, #38186b 65%, #0d0520); }
+    .cover.holo span { color: #ffe6ff; }
+    .cover.sparkle { background: linear-gradient(160deg, #1a1030, #07101a); }
+    .cover.sparkle span { color: #b6a2ff; }
+    .cover.valley { background: linear-gradient(160deg, #0b2027, #050b0d); }
+    .cover.valley span { color: #7fe8ff; }
+    .cover.meme { background: linear-gradient(160deg, #2a1a08, #0d0703); }
+    .cover.meme span { color: #ffcf5c; }
+
+    .body { padding: 15px 17px 17px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .head { display: flex; align-items: baseline; gap: 8px; }
+    h2 { font-family: "Sora", sans-serif; font-size: 17px; margin: 0; }
+    .year { margin-left: auto; font-family: var(--mono); font-size: 10.5px; color: var(--dim); }
+    .tag { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+    p { margin: 0; color: var(--soft); font-size: 13.5px; }
+    .play { margin-top: auto; padding-top: 9px; font-family: var(--mono); font-size: 11.5px; color: var(--brand); }
+
+    .note {
+      margin: 26px 0 40px; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px;
+      background: rgba(255,255,255,.02); font-size: 13.4px; color: var(--soft);
+    }
+    .note b { color: var(--ink); }
+
+    footer { border-top: 1px solid var(--line); padding: 20px 0 40px; font-size: 12.5px; color: var(--dim); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+    footer a { color: var(--soft); text-decoration: none; }
+    footer a:hover { color: var(--brand); }
+  </style>
+<!-- SEO: canonical, preview social e dados estruturados -->
+  <link rel="canonical" href="https://portellolabs.co/jogos/en/" />
+
+  <meta property="og:type" content="website" />
+
+  <meta property="og:site_name" content="Portello Labs" />
+
+  <meta property="og:locale" content="en_US" />
+
+  <meta property="og:title" content="Games · Portello Labs" />
+
+  <meta property="og:description" content="Ana Bastos's games and interactive experiments, each on its own GitHub Pages: Gatineo Attractor, Patriota Adventures, pacman-palavras, lang-brackets and more." />
+
+  <meta property="og:url" content="https://portellolabs.co/jogos/en/" />
+
+  <meta property="og:image" content="https://portellolabs.co/og.png" />
+
+  <meta property="og:image:width" content="1200" />
+
+  <meta property="og:image:height" content="630" />
+
+  <meta property="og:image:alt" content="Portello Labs — custom software, automation and AI" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <meta name="twitter:title" content="Games · Portello Labs" />
+
+  <meta name="twitter:description" content="Ana Bastos's games and interactive experiments, each on its own GitHub Pages: Gatineo Attractor, Patriota Adventures, pacman-palavras, lang-brackets and more." />
+
+  <meta name="twitter:image" content="https://portellolabs.co/og.png" />
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Games · Portello Labs", "url": "https://portellolabs.co/jogos/en/", "description": "Ana Bastos's games and interactive experiments, each running on its own GitHub Pages.", "isPartOf": {"@type": "WebSite", "name": "Portello Labs", "url": "https://portellolabs.co/en/"}}
+  </script>
+  <link rel="alternate" hreflang="pt-BR" href="https://portellolabs.co/jogos/" />
+  <link rel="alternate" hreflang="en" href="https://portellolabs.co/jogos/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://portellolabs.co/jogos/" />
+</head>
+
+<body>
+  <header class="top">
+    <nav class="nav">
+      <a class="brand" href="https://portellolabs.co/en/">Portello Labs</a>
+      <span class="spacer"></span>
+      <a href="/projetos/en/">projects</a>
+      <a href="/mentorias/en/">mentoring</a>
+      <a href="https://github.com/anabastos" target="_blank" rel="noopener">github →</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">games · portello labs</p>
+      <h1>Play here, <em>nothing to install</em></h1>
+      <p class="lead">Everything I've made for fun since 2016. Each game lives in its own repository with GitHub Pages on — the link opens it right away.</p>
+    </section>
+
+    <div class="grid">
+      <a class="game" href="https://anabastos.github.io/Gatineos_Attractor_SPJAM_2016/" target="_blank" rel="noopener">
+        <div class="cover gatineo"><span>GATINEO</span></div>
+        <div class="body">
+          <div class="head"><h2>Gatineo Attractor</h2><span class="year">2016</span></div>
+          <span class="tag">phaser · spjam</span>
+          <p>Made in a day and a half at SPJAM 2016: drag snacks to the cat and keep the attraction points up.</p>
+          <span class="play">play →</span>
+        </div>
+      </a>
+
+      <a class="game" href="https://anabastos.github.io/PatriotaAdventures-basic8/" target="_blank" rel="noopener">
+        <div class="cover patriota"><span>PATRIOTA</span></div>
+        <div class="body">
+          <div class="head"><h2>Patriota Adventures</h2><span class="year">2016</span></div>
+          <span class="tag">basic8 · bullet hell</span>
+          <p>Bullet hell in BASIC8: shoot the critters, grab the niobium and clear all 4 stages.</p>
+          <span class="play">play →</span>
+        </div>
+      </a>
+
+      <a class="game" href="https://anabastos.github.io/pacman-palavras/" target="_blank" rel="noopener">
+        <div class="cover pacman"><span>PACMAN</span></div>
+        <div class="body">
+          <div class="head"><h2>pacman-palavras</h2><span class="year">2016</span></div>
+          <span class="tag">javascript · typing</span>
+          <p>A Pac-Man that eats words (in Portuguese): type in time and clear the screen before the ghost gets you.</p>
+          <span class="play">play →</span>
+        </div>
+      </a>
+
+      <a class="game" href="https://anabastos.github.io/lang-brackets/" target="_blank" rel="noopener">
+        <div class="cover brackets"><span>{ } VS ( )</span></div>
+        <div class="body">
+          <div class="head"><h2>lang-brackets</h2><span class="year">2018</span></div>
+          <span class="tag">html · voting</span>
+          <p>Programming language bracket: pick your favorite each round until only one is left.</p>
+          <span class="play">vote →</span>
+        </div>
+      </a>
+
+      <a class="game" href="https://anabastos.github.io/holographic-threejs/" target="_blank" rel="noopener">
+        <div class="cover holo"><span>HOLOGRAM</span></div>
+        <div class="body">
+          <div class="head"><h2>holographic-threejs</h2><span class="year">2017</span></div>
+          <span class="tag">three.js · vaporwave</span>
+          <p>Vaporwave hologram generator in WebGL — spin it, change the color and save the moment.</p>
+          <span class="play">play →</span>
+        </div>
+      </a>
+
+      <a class="game" href="https://anabastos.github.io/sparklejs/" target="_blank" rel="noopener">
+        <div class="cover sparkle"><span>✦ ✧ ✦</span></div>
+        <div class="body">
+          <div class="head"><h2>sparklejs</h2><span class="year">2017</span></div>
+          <span class="tag">js · 90s effects</span>
+          <p>A lib that brings 90s sparkle effects back to any page — with an in-browser demo.</p>
+          <span class="play">see demo →</span>
+        </div>
+      </a>
+
+      <a class="game" href="https://anabastos.github.io/meme-world/" target="_blank" rel="noopener">
+        <div class="cover meme"><span>MEME WORLD</span></div>
+        <div class="body">
+          <div class="head"><h2>meme-world</h2><span class="year">2016</span></div>
+          <span class="tag">aframe · vr</span>
+          <p>A VR test with A-Frame: a meme world to walk around with your phone in hand.</p>
+          <span class="play">enter →</span>
+        </div>
+      </a>
+
+      <a class="game" href="https://anabastos.github.io/valleyofshadows/" target="_blank" rel="noopener">
+        <div class="cover valley"><span>VALLEY</span></div>
+        <div class="body">
+          <div class="head"><h2>valleyofshadows</h2><span class="year">2022</span></div>
+          <span class="tag">canvas · generative</span>
+          <p>A visual experiment in the valley of shadows — a new landscape and shadow on every visit.</p>
+          <span class="play">open →</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="note">
+      <b>How it works:</b> this page is just the index. Each game runs on its own repository's GitHub Pages — <b>Gatineo</b> is the original Phaser build, <b>Patriota</b> is a canvas port of
+      <code>main.bas</code> (the BASIC8 disk and the executable walkthrough are in the repo).
+    </div>
+
+    <footer>
+      <span>Ana Luiza Portello Bastos · Portello Labs</span>
+      <span><a href="https://anabastos.me">anabastos.me</a> · <a href="/projetos/en/">projects</a> · <a href="/mentorias/en/">mentoring</a></span>
+    </footer>
+  </main>
+  <a class="lang-switch" href="/jogos/" hreflang="pt-BR" lang="pt-BR" style="position:fixed;right:14px;bottom:14px;z-index:50;font:500 12px/1 JetBrains Mono,ui-monospace,monospace;padding:8px 11px;border:1px solid #2a2f33;border-radius:999px;background:#0d1012;color:#95ff77;text-decoration:none">PT</a>
+</body>
+
+</html>
